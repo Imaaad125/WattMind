@@ -1,0 +1,1 @@
+Static checks: JSON syntax and GPIO consistency. Prior Wokwi build failed on readTemperature(); corrected to getTemperature(). Board restored to ESP32 DevKitC V4. Post-fix target compilation, runtime, MQTT, TLS and outage testing remain unverified. No measured results.
