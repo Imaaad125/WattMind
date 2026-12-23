@@ -1,0 +1,6 @@
+Edge parity: 3000
+{'mode': 'Simulation', 'model': 'EXP-002', 'records': 409, 'gap_reports': 0}
+Rows, alerts, progress 120 16 [{'boot_id': '2944827ad6436d8e', 'committed': 409}]
+100 localhost requests mean/std ms: 2.9480900100088547 1.8402897489637449
+UCI replay {'wh': 1400.1507311515602}
+UI ['1610.73 W', '7.75 A', '30.25 °C', '107.80 Wh', '1400.2 Wh', '1085.9 Wh']

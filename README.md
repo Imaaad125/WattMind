@@ -1,20 +1,30 @@
-# WattMind
+# WattMind - NEXUS 13
 
-Household electricity monitoring and anomaly detection using an Edge–Fog–Cloud architecture.
+**UMBB | Master 2 I2A | Embedded Systems and IoT | 2026-2027**
 
-**NEXUS — Team 02 | UMBB, M2 I2A | 2026–2027**
+WattMind monitors simulated household electricity consumption, detects anomalies at the Edge and Fog, and forecasts hourly consumption.
 
-## Project structure
+## Jalon 3 : pipeline IA fonctionnel et communication MQTT operationnelle
 
-- `edge/` — ESP32 firmware and Wokwi circuit.
-- `fog/` — MQTT telemetry receiver and SQLite acknowledgements.
+The Team 13 implementation and validated evidence are in [jalon3/](jalon3/README.md). ESP32/Wokwi publishes MQTT telemetry through remote EMQX; the Fog stores readings in SQLite, acknowledges sequences and performs inference; the Docker-hosted Cloud AI service returns REST predictions to the Fog. Streamlit visualizes readings, anomalies and forecasts.
 
-## Getting started
+| Deliverable | Location |
+|---|---|
+| Jalon 3 report (final revision 11) | [PDF](reports/WattMind_Jalon3_NEXUS13_v11.pdf) |
+| Jalon 2 architecture report | [PDF](reports/WattMind_Jalon2_Architecture_Report_v5.pdf) |
+| Team 13 ESP32 / Wokwi | [jalon3/edge](jalon3/edge/) |
+| Python Fog, Cloud, API and dashboard | [jalon3](jalon3/) |
+| Training notebooks | [notebooks](jalon3/notebooks/) |
+| Models, datasets and evaluation | [EXP002](jalon3/models/EXP002/) |
+| Screenshots and test logs | [evidence](jalon3/evidence/) |
+| Historical experiments and source variants | [experiments](jalon3/experiments/) |
 
-Open the [Wokwi project](https://wokwi.com/projects/482698573388560385), import the files from `edge/` and start the simulation. See [Edge setup](edge/README.md) for configuration and testing.
+## Validated results
 
-The voltage and current inputs represent simulated RMS values. The temperature input is provided by a DHT22. Electrical power is calculated using an assumed power factor of 0.9.
+On 22 December 2026, ten new Wokwi readings were forwarded from Fog to Cloud: 10 HTTP 200 responses and 10 matching Edge/Fog/Cloud decisions (under-voltage scenario). Normal operation, overload and recovery, model parity, and forecast replay are documented in the report and evidence directories. The Cloud inference service is deployed in a local Docker container; EMQX is a real remote broker. Cloud predictions return to the Fog, while the MQTT ACK returns to Wokwi. Firmware Wi-Fi outage recovery and restrictive production ACL enforcement remain separate limitations.
 
-## Development status
+The original root `edge/` and `fog/` directories are **historical Jalon 2** source (Team 02 namespace). Use `jalon3/` for the current Team 13 implementation.
 
-Jalon 2: Edge prototype source and MQTT receiver. Post-fix Wokwi compilation, sensor tests and broker integration remain to be verified. The full Fog and Cloud infrastructure is planned for the next milestone.
+## Security
+
+Live credentials are not committed. The repository firmware starts offline. Configure the private broker password locally before enabling MQTT. Do not publish credentials, raw runtime databases or unrelated screenshots.

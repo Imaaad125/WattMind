@@ -1,0 +1,5 @@
+Repository staging verification, 23 December 2026
+PASS: Python compileall for current source
+PASS: ordering, restart, deduplication, gaps, boot isolation, invalid and conflicting records
+PASS: local MQTT 2,1,1,3 -> ACK 2,2,3; 3 unique readings
+PASS: all notebooks parsed as JSON

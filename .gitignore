@@ -10,3 +10,13 @@ __pycache__/
 .pio/
 build/
 *.bin
+
+# Local runtime and secret files
+.venv/
+venv/
+*.db-*
+*.sqlite-*
+*.pyc
+.ipynb_checkpoints/
+*.pcapng
+*.pcap

@@ -1,0 +1,6 @@
+Docker Mosquitto network none. Exit 0
+Adding password for user edge
+Adding password for user fog
+PASS anonymous rejected
+PASS Edge to Fog
+PASS forbidden Edge publish denied and Fog ACK received

@@ -1,0 +1,111 @@
+{
+  "mode": "local replay via HTTP, no Docker or automatic forwarding",
+  "boot": "2a7590dde476976a",
+  "samples": [
+    {
+      "seq": 125,
+      "input": {
+        "vrms_v": 233.079361,
+        "irms_a": 20,
+        "power_w": 4195.428711,
+        "temp_c": 24
+      },
+      "edge": 1,
+      "fog": 1,
+      "response": {
+        "anomaly": 1,
+        "model": "EXP-002"
+      }
+    },
+    {
+      "seq": 234,
+      "input": {
+        "vrms_v": 233.079361,
+        "irms_a": 2.285714388,
+        "power_w": 479.4775696,
+        "temp_c": 24
+      },
+      "edge": 0,
+      "fog": 0,
+      "response": {
+        "anomaly": 0,
+        "model": "EXP-002"
+      }
+    },
+    {
+      "seq": 373,
+      "input": {
+        "vrms_v": 233.079361,
+        "irms_a": 0,
+        "power_w": 0,
+        "temp_c": 24
+      },
+      "edge": 0,
+      "fog": 0,
+      "response": {
+        "anomaly": 0,
+        "model": "EXP-002"
+      }
+    },
+    {
+      "seq": 492,
+      "input": {
+        "vrms_v": 233.079361,
+        "irms_a": 2.148962259,
+        "power_w": 450.790863,
+        "temp_c": 60.70000076
+      },
+      "edge": 1,
+      "fog": 1,
+      "response": {
+        "anomaly": 1,
+        "model": "EXP-002"
+      }
+    },
+    {
+      "seq": 603,
+      "input": {
+        "vrms_v": 233.079361,
+        "irms_a": 2.148962259,
+        "power_w": 450.790863,
+        "temp_c": 24
+      },
+      "edge": 0,
+      "fog": 0,
+      "response": {
+        "anomaly": 0,
+        "model": "EXP-002"
+      }
+    },
+    {
+      "seq": 725,
+      "input": {
+        "vrms_v": 100.1269836,
+        "irms_a": 2.148962259,
+        "power_w": 193.6521912,
+        "temp_c": 24
+      },
+      "edge": 1,
+      "fog": 1,
+      "response": {
+        "anomaly": 1,
+        "model": "EXP-002"
+      }
+    },
+    {
+      "seq": 932,
+      "input": {
+        "vrms_v": 230.2857208,
+        "irms_a": 2.148962259,
+        "power_w": 445.3877869,
+        "temp_c": 24
+      },
+      "edge": 0,
+      "fog": 0,
+      "response": {
+        "anomaly": 0,
+        "model": "EXP-002"
+      }
+    }
+  ]
+}

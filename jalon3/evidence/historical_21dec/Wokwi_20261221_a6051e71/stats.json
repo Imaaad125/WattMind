@@ -1,0 +1,31 @@
+{
+  "sha256": "a6051e713c0b4deacdb634338b167eebde1b79a119d327b5e4637f88642e4ebc",
+  "bytes": 4173933,
+  "frames": 34518,
+  "duration": 1965.5,
+  "truncated": 0,
+  "frame_bytes": 3621621,
+  "types": {
+    "128": 19656,
+    "64": 1,
+    "80": 1,
+    "192": 1,
+    "176": 2,
+    "0": 1,
+    "16": 1,
+    "8": 10862,
+    "72": 3993
+  },
+  "ports": {
+    "8883": 10789
+  },
+  "flow": {
+    "up_frames": 4593,
+    "up_bytes": 1418038,
+    "up_tcp_payload": 1087322,
+    "down_frames": 6196,
+    "down_bytes": 724004,
+    "down_tcp_payload": 277884
+  },
+  "active_s": 1958.549974238
+}

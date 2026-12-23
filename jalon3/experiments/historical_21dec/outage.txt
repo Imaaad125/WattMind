@@ -1,0 +1,1 @@
+PASS: stopped and restarted broker and receiver. 10 initial, 30 buffered, 3 duplicates, 40 unique, cumulative ACK 40.

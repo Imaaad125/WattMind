@@ -1,0 +1,12 @@
+﻿Requirement,Status,Evidence,Remaining
+E5 MQTT and REST,Verified,Live telemetry and API reports,Document QoS rationale
+E5 security,Verified with scope,TLS 1.3 and isolated ACL,Check public project credentials
+F3 team prefix,Pending,Historical equipe02,Migrate Edge and Fog together to equipe13
+E6 storage,Verified,SQLite delivery summary,Select dashboard screenshots
+E7 deployment,Verified,932 decisions Edge Fog Docker,Document model delivery
+E7 compression,Partial,3000 parity and metrics,Confirm original vs compressed accuracy and size
+E7 baseline,Partial,EXP002 and EXP003,Confirm simple baseline
+E7 supervision,Pending review,Temporal and model scripts,Document retraining criterion
+F7 measurement labels,Verified in summaries,M I E,Apply to final report
+F8 simulation limitations,Pending report,Existing experimental caveats,Consolidate box
+Public Wokwi link,Pending,Private reference,Publish sanitized copy

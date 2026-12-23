@@ -1,0 +1,3 @@
+RAM:   [==        ]  24.1% (used 78896 bytes from 327680 bytes)
+Flash: [=======   ]  71.4% (used 935857 bytes from 1310720 bytes)
+========================= [SUCCESS] Took 15.70 seconds =========================

@@ -1,0 +1,9 @@
+2026-12-21T17:58:47.068474
+{"mode":"EMQX database","model":"EXP-002","records":2343,"gap_reports":0}
+ok
+boot count distinct min max latest_received
+('b836d0bcb46ea965', 80, 80, 1, 80, '2026-12-20 20:50:41')
+('cccd21951a80f734', 2263, 2263, 1, 2263, '2026-12-20 21:55:26')
+PASS: ordering, restart, deduplication, gaps, boot isolation, invalid and conflicting records
+
+0

@@ -1,0 +1,30 @@
+﻿{
+    "checked":  "2026-12-21T20:44:25.1143869+01:00",
+    "health":  {
+                   "mode":  "EMQX database",
+                   "model":  "EXP-002",
+                   "records":  4927,
+                   "gap_reports":  0
+               },
+    "progress":  {
+                     "value":  [
+                                   {
+                                       "boot_id":  "4e8d425a2c301814",
+                                       "committed":  292
+                                   },
+                                   {
+                                       "boot_id":  "2a7590dde476976a",
+                                       "committed":  2292
+                                   },
+                                   {
+                                       "boot_id":  "cccd21951a80f734",
+                                       "committed":  2263
+                                   },
+                                   {
+                                       "boot_id":  "b836d0bcb46ea965",
+                                       "committed":  80
+                                   }
+                               ],
+                     "Count":  4
+                 }
+}

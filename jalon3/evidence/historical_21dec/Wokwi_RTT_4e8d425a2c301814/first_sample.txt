@@ -1,0 +1,4 @@
+Serial Monitor excerpt from user
+[BOOT] 4e8d425a2c301814 ring=25600 bytes MQTT=1
+[RTT] seq=1 n=1 ms=564.399 mean=564.399 sd=0.000
+[ACK] 1 pending=11

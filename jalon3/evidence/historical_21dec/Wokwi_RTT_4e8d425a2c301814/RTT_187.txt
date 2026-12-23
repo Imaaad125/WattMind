@@ -1,0 +1,7 @@
+Wokwi ESP32 [I] - 21/12/2026 - 4e8d425a2c301814
+Extraits du moniteur serie. Statistiques cumulatives, pas 187 valeurs brutes.
+[RTT] seq=125 n=125 ms=771.625 mean=604.490 sd=78.315
+[RTT] seq=140 n=140 ms=734.284 mean=608.779 sd=81.881
+[RTT] seq=185 n=185 ms=713.382 mean=608.577 sd=75.372
+[RTT] seq=186 n=186 ms=1400.646 mean=612.836 sd=94.990
+[RTT] seq=187 n=187 ms=607.279 mean=612.806 sd=94.735

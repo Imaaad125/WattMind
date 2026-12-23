@@ -1,0 +1,63 @@
+import streamlit as st
+import requests,pandas as pd
+st.set_page_config(page_title='WattMind | NEXUS 13',layout='wide')
+url='http://127.0.0.1:8765'
+def get(path):
+    r=requests.get(url+path,timeout=3)
+    r.raise_for_status()
+    return r.json()
+st.title('WattMind')
+st.caption('NEXUS 13   /   UMBB    •    METER 01    /    JALON 3')
+live,models=st.tabs(['Meter activity','Forecast & validation'])
+@st.fragment(run_every=2)
+def refresh():
+    try:
+        h=get('/health')
+        data=get('/measurements')
+        progress=get('/progress')
+    except requests.RequestException:
+        st.warning('Waiting for the local API on port 8765.')
+        return
+    st.caption(f"{h['mode']}   •   {h['records']} unique readings   •   {h['gap_reports']} gap reports   •   Refresh every 2 seconds")
+    if not data:
+        st.info('Waiting for the first measurement.')
+        return
+    d=data[0]
+    def fmt(v,unit):return '—' if v is None else f'{v:.2f} {unit}'
+    for col,(title,k,unit) in zip(st.columns(4),[('Power','power_w','W'),('Current','irms_a','A'),('Temperature','temp_c','°C'),('Energy since boot','energy_wh_boot','Wh')]):
+        col.metric(title,fmt(d[k],unit),border=True)
+    a,b=st.columns([2,1])
+    with a:
+        st.subheader('Power · W')
+        df=pd.DataFrame([x for x in reversed(data) if x['boot_id']==d['boot_id']]).sort_values('seq')
+        st.line_chart(df,x='seq',y='power_w',color='#008879',height=245)
+    with b:
+        st.subheader('Latest arrival')
+        st.write('Received UTC',d['received'])
+        st.write('Sequence',d['seq'])
+        st.write('Committed through',next((x['committed'] for x in progress if x['boot_id']==d['boot_id']),'—'))
+        (st.error if d['alert'] else st.success)('Threshold alert' if d['alert'] else 'Threshold clear')
+        st.write('EXP-002 anomaly decision', {0:'Normal',1:'Anomaly',None:'Unavailable'}[d['fog_prediction']])
+        st.write('EXP-003 temporal decision', {0:'Normal',1:'Anomaly',None:'Collecting history'}[d.get('temporal_prediction')])
+    st.dataframe(df[['seq','vrms_v','irms_a','power_w','temp_c','quality','alert','fog_prediction','temporal_prediction']].tail(20).iloc[::-1],hide_index=True)
+    st.download_button('Download readings',df.to_csv(index=False),'meter01.csv')
+with live:refresh()
+with models:
+    st.subheader('One-hour forecast · UCI replay')
+    st.caption('Historical data from a French household. Separate from ESP32 readings.')
+    examples=pd.read_csv('examples.csv')
+    r=examples.iloc[st.slider('Held-out hour',1,len(examples),1)-1]
+    payload={k:int(r[k]) for k in ['hour','weekday','month']}
+    payload['past_wh']=[float(r['lag'+str(k)]) for k in (1,2,3,24,48,168)]
+    try:
+        wh=requests.post(url+'/forecast',json=payload,timeout=3).json()['wh']
+        st.write(r.iloc[0])
+        a,b=st.columns(2)
+        a.metric('Predicted',f'{wh:.1f} Wh')
+        b.metric('Observed',f'{r.Wh:.1f} Wh')
+    except requests.RequestException:st.info('Waiting for API')
+    st.dataframe(pd.read_csv('uci_metrics.csv'),hide_index=True)
+    st.subheader('Anomaly detection · simulated test')
+    st.dataframe(pd.read_csv('edge_metrics.csv'),hide_index=True)
+    st.caption('Keep the independent alarm. EXP-002 detected 62.5% of injected overload samples.')
+st.link_button('REST API documentation',url+'/docs')

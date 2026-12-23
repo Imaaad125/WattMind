@@ -1,0 +1,18 @@
+{
+  "fog": {
+    "utc": "2026-12-21 18:14:32.700653",
+    "version": "TLSv1.3",
+    "issuer": "((('countryName', 'US'),), (('organizationName', 'DigiCert Inc'),), (('organizationalUnitName', 'www.digicert.com'),), (('commonName', 'Encryption Everywhere DV TLS CA - G2'),))",
+    "expires": "Jun 18 23:59:59 2027 GMT",
+    "hostname_verified": true,
+    "verified": true
+  },
+  "edge_CA_on_PC": {
+    "utc": "2026-12-21 18:14:32.861062",
+    "version": "TLSv1.3",
+    "issuer": "((('countryName', 'US'),), (('organizationName', 'DigiCert Inc'),), (('organizationalUnitName', 'www.digicert.com'),), (('commonName', 'Encryption Everywhere DV TLS CA - G2'),))",
+    "expires": "Jun 18 23:59:59 2027 GMT",
+    "hostname_verified": true,
+    "verified": true
+  }
+}

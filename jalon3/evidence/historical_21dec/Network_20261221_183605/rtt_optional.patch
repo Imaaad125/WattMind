@@ -1,0 +1,37 @@
+--- a/edge/sketch/sketch.ino
++++ b/edge/sketch/sketch.ino
+@@ -231,2 +231,7 @@
+ }
++// Track first successful publication per record, including retry delays.
++static uint32_t rttSeq[CAP] = {};
++static int64_t rttStart[CAP] = {};
++static uint32_t rttN = 0;
++static double rttMean = 0, rttM2 = 0;
+ static bool sendRecord(const Record &r) {
+@@ -288,3 +293,10 @@
+   d["dropped"] = dropTotal;
+-  return publishDoc(telemetry, d);
++  const int64_t startUs = esp_timer_get_time();
++  const bool ok = publishDoc(telemetry, d);
++  const uint32_t slot = r.seq % CAP;
++  if (ok && rttSeq[slot] != r.seq) {
++    rttSeq[slot] = r.seq;
++    rttStart[slot] = startUs;
++  }
++  return ok;
+ }
+@@ -302,2 +314,14 @@
+       return;
++    const uint32_t slot = a % CAP;
++    if (rttSeq[slot] == a) {
++      const double ms = (esp_timer_get_time() - rttStart[slot]) / 1000.0;
++      rttSeq[slot] = 0;
++      ++rttN;
++      const double delta = ms - rttMean;
++      rttMean += delta / rttN;
++      rttM2 += delta * (ms - rttMean);
++      Serial.printf("[RTT] seq=%lu n=%lu ms=%.3f mean=%.3f sd=%.3f\n",
++        (unsigned long)a, (unsigned long)rttN, ms, rttMean,
++        rttN > 1 ? sqrt(rttM2 / (rttN - 1)) : 0.0);
++    }
+     acked = a;

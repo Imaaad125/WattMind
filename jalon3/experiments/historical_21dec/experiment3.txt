@@ -1,0 +1,4 @@
+Validation selection 8 0.175 [0.86761229 0.98391421 0.92211055 1.         1.         0.04968944]
+precision recall F1 overload_recall spike_recall false_positive_rate
+EXP002 [0.91021672 0.74524715 0.8195122  0.625      0.6        0.02623247]
+EXP003 [0.8798133  0.95564005 0.91616039 0.90104167 0.9        0.04658526]
