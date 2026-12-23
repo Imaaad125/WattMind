@@ -1,0 +1,7 @@
+PASS: ordering, restart, deduplication, gaps, boot isolation, invalid and conflicting records
+Connection: Success
+Subscription: Granted QoS 1
+Committed b7de9a2e0a2a7e08 ACK queued 2
+Committed b7de9a2e0a2a7e08 ACK queued 2
+Committed b7de9a2e0a2a7e08 ACK queued 3
+PASS: local MQTT 2,1,1,3 -> ACK 2,2,3; 3 unique readings

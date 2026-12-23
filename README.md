@@ -4,6 +4,18 @@
 
 WattMind monitors simulated household electricity consumption, detects anomalies at the Edge and Fog, and forecasts hourly consumption.
 
+## Final submission navigation
+
+| Folder | Contents |
+|---|---|
+| [jalon2/](jalon2/) | Architecture report, historical source and original Wokwi archive |
+| [jalon3/](jalon3/) | Integrated Team 13 implementation, experiments and validation evidence |
+| [models/](models/) | Training notebooks, Python pipeline, model artifacts and inference code |
+| [wokwi/](wokwi/) | Current ESP32 firmware, circuit, libraries and embedded model |
+| [reports/](reports/) | Both milestone PDF reports |
+
+The separate model and Wokwi folders are submission snapshots of the corresponding Jalon 3 files; the integrated runtime remains in jalon3.
+
 ## Jalon 3 : pipeline IA fonctionnel et communication MQTT operationnelle
 
 The Team 13 implementation and validated evidence are in [jalon3/](jalon3/README.md). ESP32/Wokwi publishes MQTT telemetry through remote EMQX; the Fog stores readings in SQLite, acknowledges sequences and performs inference; the Docker-hosted Cloud AI service returns REST predictions to the Fog. Streamlit visualizes readings, anomalies and forecasts.

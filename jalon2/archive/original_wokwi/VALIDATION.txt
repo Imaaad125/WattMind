@@ -1,0 +1,3 @@
+PASS: diagram JSON parsed; all component endpoint IDs exist; four signal pin mappings match firmware; four task creation calls present; README JSON example parsed; Python receiver syntax parsed.
+Manual source review: queue sizes and ownership, timer callback, topic strings, sequence/ACK protocol, electrical formulas.
+NOT RUN: ESP32 target compilation, Wokwi simulation, MQTT connectivity, runtime task/queue behavior, actual payload capture, TLS, outage tests. No toolchain or simulator available.

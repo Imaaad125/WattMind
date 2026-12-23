@@ -1,0 +1,156 @@
+{
+    "version": 1,
+    "author": "NEXUS Team 02",
+    "editor": "wokwi",
+    "parts": [
+        {
+            "type": "wokwi-esp32-devkit-v1",
+            "id": "esp",
+            "top": 0,
+            "left": 0,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-potentiometer",
+            "id": "voltage",
+            "top": -75,
+            "left": -175,
+            "attrs": {
+                "value": "900"
+            }
+        },
+        {
+            "type": "wokwi-potentiometer",
+            "id": "current",
+            "top": 35,
+            "left": -175,
+            "attrs": {
+                "value": "102"
+            }
+        },
+        {
+            "type": "wokwi-dht22",
+            "id": "temp",
+            "top": -65,
+            "left": 165,
+            "attrs": {
+                "temperature": "24",
+                "humidity": "50"
+            }
+        },
+        {
+            "type": "wokwi-led",
+            "id": "alert",
+            "top": 125,
+            "left": 175,
+            "attrs": {
+                "color": "red"
+            }
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r1",
+            "top": 190,
+            "left": 110,
+            "attrs": {
+                "value": "330"
+            }
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r2",
+            "top": 15,
+            "left": 130,
+            "attrs": {
+                "value": "10000"
+            }
+        }
+    ],
+    "connections": [
+        [
+            "voltage:SIG",
+            "esp:34",
+            "orange",
+            []
+        ],
+        [
+            "current:SIG",
+            "esp:35",
+            "blue",
+            []
+        ],
+        [
+            "voltage:VCC",
+            "esp:3V3",
+            "red",
+            []
+        ],
+        [
+            "current:VCC",
+            "esp:3V3",
+            "red",
+            []
+        ],
+        [
+            "voltage:GND",
+            "esp:GND.1",
+            "black",
+            []
+        ],
+        [
+            "current:GND",
+            "esp:GND.1",
+            "black",
+            []
+        ],
+        [
+            "temp:VCC",
+            "esp:3V3",
+            "red",
+            []
+        ],
+        [
+            "temp:GND",
+            "esp:GND.2",
+            "black",
+            []
+        ],
+        [
+            "temp:SDA",
+            "esp:27",
+            "green",
+            []
+        ],
+        [
+            "r2:1",
+            "esp:3V3",
+            "red",
+            []
+        ],
+        [
+            "r2:2",
+            "temp:SDA",
+            "green",
+            []
+        ],
+        [
+            "esp:25",
+            "r1:1",
+            "purple",
+            []
+        ],
+        [
+            "r1:2",
+            "alert:A",
+            "purple",
+            []
+        ],
+        [
+            "alert:C",
+            "esp:GND.2",
+            "black",
+            []
+        ]
+    ],
+    "dependencies": {}
+}
