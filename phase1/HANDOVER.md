@@ -52,3 +52,16 @@ Commands executed from repository root include `python phase1/forward_check.py`,
 Firmware commands: `WM_NETWORK=1 phase1/compile.sh`; `WM_REPLAY=1 phase1/compile.sh`; `WM_RECOVERY=1 phase1/compile.sh`; `WM_SCHEDULE=1 phase1/compile.sh`. Set WM_BUILD_ROOT to a different scratch directory for each. For the end-to-end parameter bridge use `WM_RECOVERY=1 WM_RECOVERY_HEADER="$PWD/phase1/relay_probe.h" phase1/compile.sh`, merge its flash as in PC.md and run `python phase1/relay_check.py /path/to/qemu-system-xtensa merged.bin` with Mosquitto, mosquitto_passwd and OpenSSL on PATH. Disposable test identities are generated at execution. ESP32 core 2.0.17, DIO/40 MHz, ArduinoJson 6.21.5, PubSubClient 2.8 and DHTesp 1.19. Native ESP-IDF replay uses Docker espressif/idf:v5.3.2. The network build enables MQTT with blank credentials for measurement. Graphical setup, OTA limitations, manual tests and exact PC commands are in PC.md.
 
 Historical team-supplied milestones (EXP005 Wokwi 10,000; EXP002 normal 214 and varied 688 matching; remaining 244 quota-blocked; historical Fog recovery 238/238) retain their original model and test scopes. No authenticated live result for EXP006 is inferred from them.
+
+## FreeRTOS and requirements sign-off
+
+QEMU 9, four production tasks, deterministic ADC/DHT inputs and DIO/40 MHz [I]. Across 207 acquisition windows there were 10–11 samples/window over 1,000–1,098 ms. For 104 rising stimuli, first high sample to local threshold LED averaged **901.42 ms** (sample SD **9.85 ms**, maximum **1,000.26 ms**). All 104 met 2 s. Sampled priorities for acquisition/processing/temperature/communication were 3/2/1/1. Minimum observed free stack was 1,488/1,852/2,508/7,620 bytes respectively. The integrated process task used up to 2,244 of 4,096 reserved bytes on this workload; this includes processing beyond the model. See schedule_final.serial, schedule_summary.json and alert_latency.csv. An earlier legacy-emulator schedule trace produced invalid windows; those windows were excluded from this separate QEMU 9 experiment. The complete processing replay’s abbreviated UART stack field is superseded for stack observation by the scheduling trace.
+
+| Requirement | Status | Basis and open boundary |
+|---|---|---|
+| R1 anomalous-event detection | PASS for the simulated held-out evaluation | 97.50% F1; 98.60% overload and 95.00% spike recall. Integrated ESP32 QEMU replay matched every decision. |
+| R2 alert delay ≤2 s | PARTIAL | Local threshold-to-LED criterion met from first high sample in all 104 trials. A matched remote round-trip demonstration on the new firmware remains open. |
+| R3 forecast | PASS for historical chronological UCI test | Previously verified 7,058 hourly observations; MAPE 36.5036% vs 68.9603% yesterday. Single-household scope. |
+| R4 billing | PARTIAL | No complete test month; August observed energy-charge error 11.64%; fixed charges and taxes excluded. |
+| R5 embedded model and memory | PASS for build/QEMU criteria | 14,196 B deployed export, int8 accuracy loss quantified, scoped memory well below 60 KB. Physical RAM/latency and hosted Wokwi EXP006 run unmeasured. |
+| R6 continuity and outage recovery | PARTIAL | Within-capacity recovery and continuity on the simulated transport passed; 50/450 lost beyond capacity. Real radio/broker interruption on this integrated build pending. |

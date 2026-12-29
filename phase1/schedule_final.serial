@@ -1,0 +1,805 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+ets Jul 29 2019 12:21:46
+
+rst:0x8 (TG1WDT_SYS_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+ets Jul 29 2019 12:21:46
+
+rst:0x7 (TG0WDT_SYS_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[   452][E][Preferences.cpp:50] begin(): nvs_open failed: NOT_FOUND
+[BOOT] fa9c564c4b1dbdaa ring=25600 bytes MQTT=0
+ets Jul 29 2019 12:21:46
+
+rst:0x8 (TG1WDT_SYS_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+ets Jul 29 2019 12:21:46
+
+rst:0x7 (TG0WDT_SYS_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[   339][E][Preferences.cpp:50] begin(): nvs_open failed: NOT_FOUND
+[BOOT] 26ae298e3ab3ef83 ring=25600 bytes MQTT=0
+ets Jul 29 2019 12:21:46
+
+rst:0x8 (TG1WDT_SYS_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+ets Jul 29 2019 12:21:46
+
+rst:0x7 (TG0WDT_SYS_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[   372][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: active NOT_FOUND
+[BOOT] affda26c7f145993 ring=25600 bytes MQTT=0
+ets Jul 29 2019 12:21:46
+
+rst:0x8 (TG1WDT_SYS_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+ets Jul 29 2019 12:21:46
+
+rst:0x7 (TG0WDT_SYS_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[   426][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: active NOT_FOUND
+[BOOT] 2ee5f4d07d24297d ring=25600 bytes MQTT=0
+WINDOW,1,1001,10,1,1,4378
+LAT,1,903189,1001
+[AI] EXP006 predicted=1 us=807 heap=312580
+[EDGE] seq=1 V=229.2 I=15.63 P=3224.0 E=0.8965 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,2,1000,10,1,1,5378
+[AI] EXP006 predicted=0 us=540 heap=312316
+[EDGE] seq=2 V=229.2 I=2.20 P=453.4 E=1.0224 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,3,1000,10,1,1,6378
+LAT,3,900205,1000
+[AI] EXP006 predicted=0 us=102 heap=312316
+[EDGE] seq=3 V=229.2 I=15.63 P=3224.0 E=1.9179 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,4,1000,10,1,1,7378
+[AI] EXP006 predicted=0 us=84 heap=312316
+[EDGE] seq=4 V=229.2 I=2.20 P=453.4 E=2.0439 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,5,1000,10,1,1,8378
+LAT,5,900305,1000
+[AI] EXP006 predicted=0 us=49 heap=312316
+[EDGE] seq=5 V=229.2 I=15.63 P=3224.0 E=2.9394 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,6,1000,10,1,1,9378
+[AI] EXP006 predicted=0 us=85 heap=312316
+[EDGE] seq=6 V=229.2 I=2.20 P=453.4 E=3.0654 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,7,1000,10,1,1,10378
+LAT,7,900359,1000
+[AI] EXP006 predicted=0 us=69 heap=312316
+[EDGE] seq=7 V=229.2 I=15.63 P=3224.0 E=3.9609 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,8,1000,10,1,1,11378
+[AI] EXP006 predicted=0 us=51 heap=312316
+[EDGE] seq=8 V=229.2 I=2.20 P=453.4 E=4.0869 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,9,1000,10,1,1,12378
+LAT,9,900432,1000
+[AI] EXP006 predicted=0 us=81 heap=312316
+[EDGE] seq=9 V=229.2 I=15.63 P=3224.0 E=4.9824 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,10,1000,10,1,1,13378
+[AI] EXP006 predicted=0 us=53 heap=312316
+[EDGE] seq=10 V=229.2 I=2.20 P=453.4 E=5.1084 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,11,1000,10,1,1,14378
+LAT,11,900266,1000
+[AI] EXP006 predicted=0 us=54 heap=312316
+[EDGE] seq=11 V=229.2 I=15.63 P=3224.0 E=6.0039 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,12,1000,10,1,1,15378
+[AI] EXP006 predicted=0 us=115 heap=312316
+[EDGE] seq=12 V=229.2 I=2.20 P=453.4 E=6.1299 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,13,1000,10,1,1,16378
+LAT,13,900276,1000
+[AI] EXP006 predicted=0 us=77 heap=312316
+[EDGE] seq=13 V=229.2 I=15.63 P=3224.0 E=7.0254 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,14,1000,10,1,1,17378
+[AI] EXP006 predicted=0 us=55 heap=312316
+[EDGE] seq=14 V=229.2 I=2.20 P=453.4 E=7.1513 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,15,1000,10,1,1,18378
+LAT,15,900321,1000
+[AI] EXP006 predicted=0 us=57 heap=312316
+[EDGE] seq=15 V=229.2 I=15.63 P=3224.0 E=8.0469 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,16,1000,10,1,1,19378
+[AI] EXP006 predicted=0 us=57 heap=312316
+[EDGE] seq=16 V=229.2 I=2.20 P=453.4 E=8.1728 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,17,1000,10,1,1,20378
+LAT,17,900240,1000
+[AI] EXP006 predicted=0 us=58 heap=312316
+[EDGE] seq=17 V=229.2 I=15.63 P=3224.0 E=9.0684 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,18,1000,10,1,1,21378
+[AI] EXP006 predicted=0 us=59 heap=312316
+[EDGE] seq=18 V=229.2 I=2.20 P=453.4 E=9.1943 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,19,1000,10,1,1,22378
+LAT,19,900340,1000
+[AI] EXP006 predicted=0 us=60 heap=312316
+[EDGE] seq=19 V=229.2 I=15.63 P=3224.0 E=10.0899 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,20,1000,10,1,1,23378
+SCHED,20,3,2,1,1,1488,1852,2508,7620
+[AI] EXP006 predicted=0 us=87 heap=312316
+[EDGE] seq=20 V=229.2 I=2.20 P=453.4 E=10.2158 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,21,1000,10,1,1,24378
+LAT,21,900216,1000
+[AI] EXP006 predicted=0 us=61 heap=312316
+[EDGE] seq=21 V=229.2 I=15.63 P=3224.0 E=11.1114 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,22,1000,10,1,1,25378
+[AI] EXP006 predicted=0 us=60 heap=312316
+[EDGE] seq=22 V=229.2 I=2.20 P=453.4 E=11.2373 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,23,1000,10,1,1,26378
+LAT,23,900152,1000
+[AI] EXP006 predicted=0 us=60 heap=312316
+[EDGE] seq=23 V=229.2 I=15.63 P=3224.0 E=12.1329 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,24,1000,10,1,1,27378
+[AI] EXP006 predicted=0 us=61 heap=312316
+[EDGE] seq=24 V=229.2 I=2.20 P=453.4 E=12.2588 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,25,1000,10,1,1,28378
+LAT,25,900231,1000
+[AI] EXP006 predicted=0 us=62 heap=312316
+[EDGE] seq=25 V=229.2 I=15.63 P=3224.0 E=13.1544 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,26,1000,10,1,1,29378
+[AI] EXP006 predicted=0 us=92 heap=312316
+[EDGE] seq=26 V=229.2 I=2.20 P=453.4 E=13.2803 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,27,1000,10,1,1,30378
+LAT,27,900717,1000
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=27 V=229.2 I=15.63 P=3224.0 E=14.1759 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,28,1000,10,1,1,31378
+[AI] EXP006 predicted=0 us=62 heap=312316
+[EDGE] seq=28 V=229.2 I=2.20 P=453.4 E=14.3018 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,29,1000,10,1,1,32378
+LAT,29,900223,1000
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=29 V=229.2 I=15.63 P=3224.0 E=15.1974 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,30,1000,10,1,1,33378
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=30 V=229.2 I=2.20 P=453.4 E=15.3233 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,31,1000,10,1,1,34378
+LAT,31,900230,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=31 V=229.2 I=15.63 P=3224.0 E=16.2188 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,32,1000,10,1,1,35378
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=32 V=229.2 I=2.20 P=453.4 E=16.3448 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,33,1000,10,1,1,36378
+LAT,33,900263,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=33 V=229.2 I=15.63 P=3224.0 E=17.2403 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,34,1000,10,1,1,37378
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=34 V=229.2 I=2.20 P=453.4 E=17.3663 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,35,1000,10,1,1,38378
+LAT,35,900228,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=35 V=229.2 I=15.63 P=3224.0 E=18.2618 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,36,1000,10,1,1,39378
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=36 V=229.2 I=2.20 P=453.4 E=18.3878 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,37,1000,10,1,1,40378
+LAT,37,900227,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=37 V=229.2 I=15.63 P=3224.0 E=19.2833 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,38,1000,10,1,1,41378
+[AI] EXP006 predicted=0 us=73 heap=312316
+[EDGE] seq=38 V=229.2 I=2.20 P=453.4 E=19.4093 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,39,1002,10,1,1,42380
+LAT,39,902475,1002
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=39 V=229.2 I=15.63 P=3224.0 E=20.3066 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,40,1098,11,1,1,43478
+SCHED,40,3,2,1,1,1488,1852,2508,7620
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=40 V=229.2 I=2.20 P=453.4 E=20.4449 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,41,1000,10,1,1,44478
+LAT,41,900258,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=41 V=229.2 I=15.63 P=3224.0 E=21.3405 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,42,1000,10,1,1,45478
+[AI] EXP006 predicted=0 us=70 heap=312316
+[EDGE] seq=42 V=229.2 I=2.20 P=453.4 E=21.4664 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,43,1000,10,1,1,46478
+LAT,43,900249,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=43 V=229.2 I=15.63 P=3224.0 E=22.3619 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,44,1000,10,1,1,47478
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=44 V=229.2 I=2.20 P=453.4 E=22.4879 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,45,1000,10,1,1,48478
+LAT,45,900247,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=45 V=229.2 I=15.63 P=3224.0 E=23.3834 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,46,1000,10,1,1,49478
+[AI] EXP006 predicted=0 us=70 heap=312316
+[EDGE] seq=46 V=229.2 I=2.20 P=453.4 E=23.5094 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,47,1000,10,1,1,50478
+LAT,47,900198,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=47 V=229.2 I=15.63 P=3224.0 E=24.4049 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,48,1000,10,1,1,51478
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=48 V=229.2 I=2.20 P=453.4 E=24.5309 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,49,1000,10,1,1,52478
+LAT,49,900236,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=49 V=229.2 I=15.63 P=3224.0 E=25.4264 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,50,1000,10,1,1,53478
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=50 V=229.2 I=2.20 P=453.4 E=25.5524 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,51,1000,10,1,1,54478
+LAT,51,900208,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=51 V=229.2 I=15.63 P=3224.0 E=26.4479 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,52,1002,10,1,1,55480
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=52 V=229.2 I=2.20 P=453.4 E=26.5741 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,53,1098,11,1,1,56578
+LAT,53,1000261,1098
+[AI] EXP006 predicted=0 us=103 heap=312316
+[EDGE] seq=53 V=229.2 I=15.63 P=3224.0 E=27.5574 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,54,1000,10,1,1,57578
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=54 V=229.2 I=2.20 P=453.4 E=27.6834 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,55,1000,10,1,1,58578
+LAT,55,900508,1000
+[AI] EXP006 predicted=0 us=128 heap=312316
+[EDGE] seq=55 V=229.2 I=15.63 P=3224.0 E=28.5789 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,56,1000,10,1,1,59578
+[AI] EXP006 predicted=0 us=130 heap=312316
+[EDGE] seq=56 V=229.2 I=2.20 P=453.4 E=28.7049 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,57,1000,10,1,1,60578
+LAT,57,900311,1000
+[AI] EXP006 predicted=0 us=133 heap=312316
+[EDGE] seq=57 V=229.2 I=15.63 P=3224.0 E=29.6004 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,58,1000,10,1,1,61578
+[AI] EXP006 predicted=0 us=103 heap=312316
+[EDGE] seq=58 V=229.2 I=2.20 P=453.4 E=29.7264 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,59,1000,10,1,1,62578
+LAT,59,900271,1000
+[AI] EXP006 predicted=0 us=104 heap=312316
+[EDGE] seq=59 V=229.2 I=15.63 P=3224.0 E=30.6219 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,60,1000,10,1,1,63578
+SCHED,60,3,2,1,1,1488,1852,2508,7620
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=60 V=229.2 I=2.20 P=453.4 E=30.7479 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,61,1000,10,1,1,64578
+LAT,61,900412,1000
+[AI] EXP006 predicted=0 us=106 heap=312316
+[EDGE] seq=61 V=229.2 I=15.63 P=3224.0 E=31.6434 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,62,1000,10,1,1,65578
+[AI] EXP006 predicted=0 us=93 heap=312316
+[EDGE] seq=62 V=229.2 I=2.20 P=453.4 E=31.7693 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,63,1000,10,1,1,66578
+LAT,63,911368,1000
+[AI] EXP006 predicted=0 us=76 heap=312316
+[EDGE] seq=63 V=229.2 I=15.63 P=3224.0 E=32.6649 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,64,1000,10,1,1,67578
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=64 V=229.2 I=2.20 P=453.4 E=32.7908 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,65,1000,10,1,1,68578
+LAT,65,900320,1000
+[AI] EXP006 predicted=0 us=130 heap=312316
+[EDGE] seq=65 V=229.2 I=15.63 P=3224.0 E=33.6864 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,66,1000,10,1,1,69578
+[AI] EXP006 predicted=0 us=86 heap=312316
+[EDGE] seq=66 V=229.2 I=2.20 P=453.4 E=33.8123 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,67,1000,10,1,1,70578
+LAT,67,900232,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=67 V=229.2 I=15.63 P=3224.0 E=34.7079 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,68,1000,10,1,1,71578
+[AI] EXP006 predicted=0 us=70 heap=312316
+[EDGE] seq=68 V=229.2 I=2.20 P=453.4 E=34.8338 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,69,1000,10,1,1,72578
+LAT,69,900206,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=69 V=229.2 I=15.63 P=3224.0 E=35.7294 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,70,1000,10,1,1,73578
+[AI] EXP006 predicted=0 us=69 heap=312316
+[EDGE] seq=70 V=229.2 I=2.20 P=453.4 E=35.8553 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,71,1000,10,1,1,74578
+LAT,71,900186,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=71 V=229.2 I=15.63 P=3224.0 E=36.7509 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,72,1000,10,1,1,75578
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=72 V=229.2 I=2.20 P=453.4 E=36.8768 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,73,1000,10,1,1,76578
+LAT,73,900236,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=73 V=229.2 I=15.63 P=3224.0 E=37.7724 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,74,1000,10,1,1,77578
+[AI] EXP006 predicted=0 us=96 heap=312316
+[EDGE] seq=74 V=229.2 I=2.20 P=453.4 E=37.8983 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,75,1000,10,1,1,78578
+LAT,75,900215,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=75 V=229.2 I=15.63 P=3224.0 E=38.7939 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,76,1000,10,1,1,79578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=76 V=229.2 I=2.20 P=453.4 E=38.9198 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,77,1000,10,1,1,80578
+LAT,77,900340,1000
+[AI] EXP006 predicted=0 us=73 heap=312316
+[EDGE] seq=77 V=229.2 I=15.63 P=3224.0 E=39.8154 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,78,1000,10,1,1,81578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=78 V=229.2 I=2.20 P=453.4 E=39.9413 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,79,1000,10,1,1,82578
+LAT,79,899937,1000
+[AI] EXP006 predicted=0 us=70 heap=312316
+[EDGE] seq=79 V=229.2 I=15.63 P=3224.0 E=40.8369 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,80,1000,10,1,1,83578
+SCHED,80,3,2,1,1,1488,1852,2508,7620
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=80 V=229.2 I=2.20 P=453.4 E=40.9628 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,81,1000,10,1,1,84578
+LAT,81,901896,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=81 V=229.2 I=15.63 P=3224.0 E=41.8584 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,82,1000,10,1,1,85578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=82 V=229.2 I=2.20 P=453.4 E=41.9843 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,83,1000,10,1,1,86578
+LAT,83,900121,1000
+[AI] EXP006 predicted=0 us=95 heap=312316
+[EDGE] seq=83 V=229.2 I=15.63 P=3224.0 E=42.8799 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,84,1000,10,1,1,87578
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=84 V=229.2 I=2.20 P=453.4 E=43.0058 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,85,1000,10,1,1,88578
+LAT,85,900264,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=85 V=229.2 I=15.63 P=3224.0 E=43.9014 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,86,1000,10,1,1,89578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=86 V=229.2 I=2.20 P=453.4 E=44.0273 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,87,1000,10,1,1,90578
+LAT,87,900260,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=87 V=229.2 I=15.63 P=3224.0 E=44.9229 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,88,1000,10,1,1,91578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=88 V=229.2 I=2.20 P=453.4 E=45.0488 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,89,1000,10,1,1,92578
+LAT,89,900247,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=89 V=229.2 I=15.63 P=3224.0 E=45.9443 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,90,1000,10,1,1,93578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=90 V=229.2 I=2.20 P=453.4 E=46.0703 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,91,1000,10,1,1,94578
+LAT,91,900612,1000
+[AI] EXP006 predicted=0 us=138 heap=312316
+[EDGE] seq=91 V=229.2 I=15.63 P=3224.0 E=46.9658 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,92,1000,10,1,1,95578
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=92 V=229.2 I=2.20 P=453.4 E=47.0918 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,93,1000,10,1,1,96578
+LAT,93,900274,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=93 V=229.2 I=15.63 P=3224.0 E=47.9873 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,94,1000,10,1,1,97578
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=94 V=229.2 I=2.20 P=453.4 E=48.1133 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,95,1000,10,1,1,98578
+LAT,95,900292,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=95 V=229.2 I=15.63 P=3224.0 E=49.0088 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,96,1000,10,1,1,99578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=96 V=229.2 I=2.20 P=453.4 E=49.1348 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,97,1000,10,1,1,100578
+LAT,97,900261,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=97 V=229.2 I=15.63 P=3224.0 E=50.0303 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,98,1000,10,1,1,101578
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=98 V=229.2 I=2.20 P=453.4 E=50.1563 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,99,1000,10,1,1,102578
+LAT,99,900348,1000
+[AI] EXP006 predicted=0 us=66 heap=312316
+[EDGE] seq=99 V=229.2 I=15.63 P=3224.0 E=51.0518 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,100,1000,10,1,1,103578
+SCHED,100,3,2,1,1,1488,1852,2508,7620
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=100 V=229.2 I=2.20 P=453.4 E=51.1778 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,101,1000,10,1,1,104578
+LAT,101,900254,1000
+[AI] EXP006 predicted=0 us=66 heap=312316
+[EDGE] seq=101 V=229.2 I=15.63 P=3224.0 E=52.0733 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,102,1000,10,1,1,105578
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=102 V=229.2 I=2.20 P=453.4 E=52.1993 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,103,1000,10,1,1,106578
+LAT,103,900297,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=103 V=229.2 I=15.63 P=3224.0 E=53.0948 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,104,1000,10,1,1,107578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=104 V=229.2 I=2.20 P=453.4 E=53.2208 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,105,1000,10,1,1,108578
+LAT,105,900324,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=105 V=229.2 I=15.63 P=3224.0 E=54.1163 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,106,1000,10,1,1,109578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=106 V=229.2 I=2.20 P=453.4 E=54.2423 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,107,1000,10,1,1,110578
+LAT,107,900250,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=107 V=229.2 I=15.63 P=3224.0 E=55.1378 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,108,1000,10,1,1,111578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=108 V=229.2 I=2.20 P=453.4 E=55.2637 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,109,1000,10,1,1,112578
+LAT,109,900219,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=109 V=229.2 I=15.63 P=3224.0 E=56.1593 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,110,1000,10,1,1,113578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=110 V=229.2 I=2.20 P=453.4 E=56.2852 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,111,1000,10,1,1,114578
+LAT,111,900288,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=111 V=229.2 I=15.63 P=3224.0 E=57.1808 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,112,1000,10,1,1,115578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=112 V=229.2 I=2.20 P=453.4 E=57.3067 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,113,1000,10,1,1,116578
+LAT,113,900376,1000
+[AI] EXP006 predicted=0 us=83 heap=312316
+[EDGE] seq=113 V=229.2 I=15.63 P=3224.0 E=58.2023 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,114,1000,10,1,1,117578
+[AI] EXP006 predicted=0 us=91 heap=312316
+[EDGE] seq=114 V=229.2 I=2.20 P=453.4 E=58.3282 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,115,1000,10,1,1,118578
+LAT,115,901348,1000
+[AI] EXP006 predicted=0 us=91 heap=312316
+[EDGE] seq=115 V=229.2 I=15.63 P=3224.0 E=59.2238 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,116,1000,10,1,1,119578
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=116 V=229.2 I=2.20 P=453.4 E=59.3497 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,117,1000,10,1,1,120578
+LAT,117,900408,1000
+[AI] EXP006 predicted=0 us=95 heap=312316
+[EDGE] seq=117 V=229.2 I=15.63 P=3224.0 E=60.2453 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,118,1000,10,1,1,121578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=118 V=229.2 I=2.20 P=453.4 E=60.3712 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,119,1000,10,1,1,122578
+LAT,119,900434,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=119 V=229.2 I=15.63 P=3224.0 E=61.2668 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,120,1000,10,1,1,123578
+SCHED,120,3,2,1,1,1488,1852,2508,7620
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=120 V=229.2 I=2.20 P=453.4 E=61.3927 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,121,1000,10,1,1,124578
+LAT,121,900422,1000
+[AI] EXP006 predicted=0 us=76 heap=312316
+[EDGE] seq=121 V=229.2 I=15.63 P=3224.0 E=62.2883 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,122,1000,10,1,1,125578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=122 V=229.2 I=2.20 P=453.4 E=62.4142 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,123,1000,10,1,1,126578
+LAT,123,900213,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=123 V=229.2 I=15.63 P=3224.0 E=63.3098 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,124,1000,10,1,1,127578
+[AI] EXP006 predicted=0 us=70 heap=312316
+[EDGE] seq=124 V=229.2 I=2.20 P=453.4 E=63.4357 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,125,1000,10,1,1,128578
+LAT,125,900279,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=125 V=229.2 I=15.63 P=3224.0 E=64.3313 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,126,1000,10,1,1,129578
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=126 V=229.2 I=2.20 P=453.4 E=64.4572 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,127,1000,10,1,1,130578
+LAT,127,900248,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=127 V=229.2 I=15.63 P=3224.0 E=65.3528 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,128,1000,10,1,1,131578
+[AI] EXP006 predicted=0 us=79 heap=312316
+[EDGE] seq=128 V=229.2 I=2.20 P=453.4 E=65.4787 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,129,1000,10,1,1,132578
+LAT,129,900234,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=129 V=229.2 I=15.63 P=3224.0 E=66.3743 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,130,1000,10,1,1,133578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=130 V=229.2 I=2.20 P=453.4 E=66.5002 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,131,1000,10,1,1,134578
+LAT,131,900265,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=131 V=229.2 I=15.63 P=3224.0 E=67.3957 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,132,1000,10,1,1,135578
+[AI] EXP006 predicted=0 us=79 heap=312316
+[EDGE] seq=132 V=229.2 I=2.20 P=453.4 E=67.5217 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,133,1000,10,1,1,136578
+LAT,133,900520,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=133 V=229.2 I=15.63 P=3224.0 E=68.4172 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,134,1000,10,1,1,137578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=134 V=229.2 I=2.20 P=453.4 E=68.5432 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,135,1000,10,1,1,138578
+LAT,135,900379,1000
+[AI] EXP006 predicted=0 us=110 heap=312316
+[EDGE] seq=135 V=229.2 I=15.63 P=3224.0 E=69.4387 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,136,1000,10,1,1,139578
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=136 V=229.2 I=2.20 P=453.4 E=69.5647 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,137,1000,10,1,1,140578
+LAT,137,900183,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=137 V=229.2 I=15.63 P=3224.0 E=70.4602 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,138,1000,10,1,1,141578
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=138 V=229.2 I=2.20 P=453.4 E=70.5862 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,139,1000,10,1,1,142578
+LAT,139,900222,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=139 V=229.2 I=15.63 P=3224.0 E=71.4817 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,140,1000,10,1,1,143578
+SCHED,140,3,2,1,1,1488,1852,2508,7620
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=140 V=229.2 I=2.20 P=453.4 E=71.6077 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,141,1000,10,1,1,144578
+LAT,141,900220,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=141 V=229.2 I=15.63 P=3224.0 E=72.5032 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,142,1000,10,1,1,145578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=142 V=229.2 I=2.20 P=453.4 E=72.6291 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,143,1000,10,1,1,146578
+LAT,143,900175,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=143 V=229.2 I=15.63 P=3224.0 E=73.5247 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,144,1000,10,1,1,147578
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=144 V=229.2 I=2.20 P=453.4 E=73.6506 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,145,1000,10,1,1,148578
+LAT,145,900177,1000
+[AI] EXP006 predicted=0 us=85 heap=312316
+[EDGE] seq=145 V=229.2 I=15.63 P=3224.0 E=74.5462 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,146,1000,10,1,1,149578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=146 V=229.2 I=2.20 P=453.4 E=74.6721 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,147,1000,10,1,1,150578
+LAT,147,900252,1000
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=147 V=229.2 I=15.63 P=3224.0 E=75.5677 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,148,1000,10,1,1,151578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=148 V=229.2 I=2.20 P=453.4 E=75.6936 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,149,1000,10,1,1,152578
+LAT,149,900194,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=149 V=229.2 I=15.63 P=3224.0 E=76.5892 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,150,1000,10,1,1,153578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=150 V=229.2 I=2.20 P=453.4 E=76.7151 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,151,1000,10,1,1,154578
+LAT,151,900259,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=151 V=229.2 I=15.63 P=3224.0 E=77.6107 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,152,1000,10,1,1,155578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=152 V=229.2 I=2.20 P=453.4 E=77.7366 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,153,1000,10,1,1,156578
+LAT,153,900163,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=153 V=229.2 I=15.63 P=3224.0 E=78.6322 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,154,1000,10,1,1,157578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=154 V=229.2 I=2.20 P=453.4 E=78.7581 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,155,1000,10,1,1,158578
+LAT,155,900471,1000
+[AI] EXP006 predicted=0 us=68 heap=312316
+[EDGE] seq=155 V=229.2 I=15.63 P=3224.0 E=79.6536 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,156,1000,10,1,1,159578
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=156 V=229.2 I=2.20 P=453.4 E=79.7796 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,157,1000,10,1,1,160578
+LAT,157,900278,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=157 V=229.2 I=15.63 P=3224.0 E=80.6751 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,158,1000,10,1,1,161578
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=158 V=229.2 I=2.20 P=453.4 E=80.8011 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,159,1000,10,1,1,162578
+LAT,159,900240,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=159 V=229.2 I=15.63 P=3224.0 E=81.6966 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,160,1000,10,1,1,163578
+SCHED,160,3,2,1,1,1488,1852,2508,7620
+[AI] EXP006 predicted=0 us=107 heap=312316
+[EDGE] seq=160 V=229.2 I=2.20 P=453.4 E=81.8226 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,161,1000,10,1,1,164578
+LAT,161,900197,1000
+[AI] EXP006 predicted=0 us=75 heap=312316
+[EDGE] seq=161 V=229.2 I=15.63 P=3224.0 E=82.7181 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,162,1000,10,1,1,165578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=162 V=229.2 I=2.20 P=453.4 E=82.8441 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,163,1000,10,1,1,166578
+LAT,163,900166,1000
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=163 V=229.2 I=15.63 P=3224.0 E=83.7396 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,164,1000,10,1,1,167578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=164 V=229.2 I=2.20 P=453.4 E=83.8656 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,165,1000,10,1,1,168578
+LAT,165,900311,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=165 V=229.2 I=15.63 P=3224.0 E=84.7611 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,166,1000,10,1,1,169578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=166 V=229.2 I=2.20 P=453.4 E=84.8870 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,167,1000,10,1,1,170578
+LAT,167,900220,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=167 V=229.2 I=15.63 P=3224.0 E=85.7826 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,168,1000,10,1,1,171578
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=168 V=229.2 I=2.20 P=453.4 E=85.9085 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,169,1000,10,1,1,172578
+LAT,169,900218,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=169 V=229.2 I=15.63 P=3224.0 E=86.8041 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,170,1000,10,1,1,173578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=170 V=229.2 I=2.20 P=453.4 E=86.9300 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,171,1000,10,1,1,174578
+LAT,171,900246,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=171 V=229.2 I=15.63 P=3224.0 E=87.8256 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,172,1000,10,1,1,175578
+[AI] EXP006 predicted=0 us=72 heap=312316
+[EDGE] seq=172 V=229.2 I=2.20 P=453.4 E=87.9515 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,173,1000,10,1,1,176578
+LAT,173,900228,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=173 V=229.2 I=15.63 P=3224.0 E=88.8471 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,174,1000,10,1,1,177578
+[AI] EXP006 predicted=0 us=67 heap=312316
+[EDGE] seq=174 V=229.2 I=2.20 P=453.4 E=88.9730 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,175,1000,10,1,1,178578
+LAT,175,900293,1000
+[AI] EXP006 predicted=0 us=70 heap=312316
+[EDGE] seq=175 V=229.2 I=15.63 P=3224.0 E=89.8686 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,176,1000,10,1,1,179578
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=176 V=229.2 I=2.20 P=453.4 E=89.9945 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,177,1000,10,1,1,180578
+LAT,177,900245,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=177 V=229.2 I=15.63 P=3224.0 E=90.8901 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,178,1000,10,1,1,181578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=178 V=229.2 I=2.20 P=453.4 E=91.0160 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,179,1000,10,1,1,182578
+LAT,179,900278,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=179 V=229.2 I=15.63 P=3224.0 E=91.9116 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,180,1000,10,1,1,183578
+SCHED,180,3,2,1,1,1488,1852,2508,7620
+[AI] EXP006 predicted=0 us=99 heap=312316
+[EDGE] seq=180 V=229.2 I=2.20 P=453.4 E=92.0375 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,181,1000,10,1,1,184578
+LAT,181,900241,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=181 V=229.2 I=15.63 P=3224.0 E=92.9330 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,182,1000,10,1,1,185578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=182 V=229.2 I=2.20 P=453.4 E=93.0590 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,183,1000,10,1,1,186578
+LAT,183,900236,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=183 V=229.2 I=15.63 P=3224.0 E=93.9545 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,184,1000,10,1,1,187578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=184 V=229.2 I=2.20 P=453.4 E=94.0805 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,185,1000,10,1,1,188578
+LAT,185,900261,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=185 V=229.2 I=15.63 P=3224.0 E=94.9760 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,186,1000,10,1,1,189578
+[AI] EXP006 predicted=0 us=68 heap=312316
+[EDGE] seq=186 V=229.2 I=2.20 P=453.4 E=95.1020 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,187,1000,10,1,1,190578
+LAT,187,900229,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=187 V=229.2 I=15.63 P=3224.0 E=95.9975 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,188,1000,10,1,1,191578
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=188 V=229.2 I=2.20 P=453.4 E=96.1235 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,189,1000,10,1,1,192578
+LAT,189,900451,1000
+[AI] EXP006 predicted=0 us=71 heap=312316
+[EDGE] seq=189 V=229.2 I=15.63 P=3224.0 E=97.0190 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,190,1000,10,1,1,193578
+[AI] EXP006 predicted=0 us=82 heap=312316
+[EDGE] seq=190 V=229.2 I=2.20 P=453.4 E=97.1450 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,191,1000,10,1,1,194578
+LAT,191,900249,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=191 V=229.2 I=15.63 P=3224.0 E=98.0405 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,192,1000,10,1,1,195578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=192 V=229.2 I=2.20 P=453.4 E=98.1664 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,193,1000,10,1,1,196578
+LAT,193,900249,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=193 V=229.2 I=15.63 P=3224.0 E=99.0620 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,194,1000,10,1,1,197578
+[AI] EXP006 predicted=0 us=70 heap=312316
+[EDGE] seq=194 V=229.2 I=2.20 P=453.4 E=99.1879 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,195,1000,10,1,1,198578
+LAT,195,900257,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=195 V=229.2 I=15.63 P=3224.0 E=100.0835 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,196,1000,10,1,1,199578
+[AI] EXP006 predicted=0 us=63 heap=312316
+[EDGE] seq=196 V=229.2 I=2.20 P=453.4 E=100.2094 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,197,1000,10,1,1,200578
+LAT,197,900218,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=197 V=229.2 I=15.63 P=3224.0 E=101.1050 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,198,1000,10,1,1,201578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=198 V=229.2 I=2.20 P=453.4 E=101.2309 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,199,1000,10,1,1,202578
+LAT,199,900216,1000
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=199 V=229.2 I=15.63 P=3224.0 E=102.1265 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,200,1000,10,1,1,203578
+SCHED,200,3,2,1,1,1488,1852,2508,7620
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=200 V=229.2 I=2.20 P=453.4 E=102.2524 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,201,1000,10,1,1,204578
+LAT,201,900299,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=201 V=229.2 I=15.63 P=3224.0 E=103.1480 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,202,1000,10,1,1,205578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=202 V=229.2 I=2.20 P=453.4 E=103.2739 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,203,1000,10,1,1,206578
+LAT,203,900277,1000
+[AI] EXP006 predicted=0 us=65 heap=312316
+[EDGE] seq=203 V=229.2 I=15.63 P=3224.0 E=104.1695 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,204,1000,10,1,1,207578
+[AI] EXP006 predicted=0 us=64 heap=312316
+[EDGE] seq=204 V=229.2 I=2.20 P=453.4 E=104.2954 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,205,1000,10,1,1,208578
+LAT,205,900350,1000
+[AI] EXP006 predicted=0 us=102 heap=312316
+[EDGE] seq=205 V=229.2 I=15.63 P=3224.0 E=105.1909 T=25.0 valid=1 tempValid=1 alert=1 rev=0
+WINDOW,206,1000,10,1,1,209578
+[AI] EXP006 predicted=0 us=71 heap=312316
+[EDGE] seq=206 V=229.2 I=2.20 P=453.4 E=105.3169 T=25.0 valid=1 tempValid=1 alert=0 rev=0
+WINDOW,207,1000,10,1,1,210578
+LAT,207,900644,1000
+[AI] EXP006 predicted=0 us=79 heap=312316
+[EDGE] seq=207 V=229.2 I=15.63 P=3224.0 E=106.2124 T=25.0 valid=1 tempValid=1 alert=1 rev=0
