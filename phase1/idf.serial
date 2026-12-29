@@ -1,0 +1,58 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7176
+load:0x40078000,len:15564
+ho 0 tail 12 room 4
+load:0x40080400,len:4
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (704) boot: ESP-IDF v5.3.2 2nd stage bootloader[0m
+[0;32mI (705) boot: compile time Dec 29 2026 18:30:00[0m
+[0;32mI (705) boot: Multicore bootloader[0m
+[0;32mI (772) boot: chip revision: v0.0[0m
+[0;32mI (774) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (774) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (774) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (787) boot: Enabling RNG early entropy source...[0m
+[0;32mI (799) boot: Partition Table:[0m
+[0;32mI (800) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (800) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (800) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (800) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (807) boot: End of partition table[0m
+[0;32mI (815) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=6c3b4h (443316) map[0m
+[0;32mI (864) esp_image: segment 1: paddr=0007c3dc vaddr=3ffb0000 size=0218ch (  8588) load[0m
+[0;32mI (880) esp_image: segment 2: paddr=0007e570 vaddr=40080000 size=01aa8h (  6824) load[0m
+[0;32mI (897) esp_image: segment 3: paddr=00080020 vaddr=400d0020 size=11080h ( 69760) map[0m
+[0;32mI (920) esp_image: segment 4: paddr=000910a8 vaddr=40081aa8 size=0ac30h ( 44080) load[0m
+[0;32mI (937) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (937) boot: Disabling RNG early entropy source...[0m
+[0;32mI (958) cpu_start: Multicore app[0m
+[0;32mI (1612) cpu_start: Pro cpu start user code[0m
+[0;32mI (1613) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (1614) app_init: Application information:[0m
+[0;32mI (1614) app_init: Project name:     exp006_target[0m
+[0;32mI (1614) app_init: App version:      1[0m
+[0;32mI (1615) app_init: Compile time:     Dec 29 2026 18:29:55[0m
+[0;32mI (1615) app_init: ELF file SHA256:  b2469d469...[0m
+[0;32mI (1615) app_init: ESP-IDF:          v5.3.2[0m
+[0;32mI (1615) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (1616) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (1616) efuse_init: Chip rev:         v0.0[0m
+[0;32mI (1618) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (1621) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (1621) heap_init: At 3FFB2C08 len 0002D3F8 (180 KiB): DRAM[0m
+[0;32mI (1621) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (1621) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (1622) heap_init: At 4008C6D8 len 00013928 (78 KiB): IRAM[0m
+[0;32mI (1677) spi_flash: detected chip: winbond[0m
+[0;32mI (1681) spi_flash: flash io: dio[0m
+[0;32mI (1697) main_task: Started on CPU0[0m
+[0;32mI (1707) main_task: Calling app_main()[0m
+[0;32mI (1767) main_task: Returned from app_main()[0m
+TARGET,n=20000,wrong=0,mean_us=54.1882,sd_us=145.8131,heap_before=301196,heap_after=305640,allocations=0,history=520,features=160,stack_free_min=3320,stack_reserved=4096
+TARGET_DONE

@@ -1,0 +1,32 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[   724][E][Preferences.cpp:50] begin(): nvs_open failed: NOT_FOUND
+BATCH,1000,0
+BATCH,2000,0
+BATCH,3000,0
+BATCH,4000,0
+BATCH,5000,0
+BATCH,6000,0
+BATCH,7000,0
+BATCH,8000,0
+BATCH,9000,0
+BATCH,10000,0
+BATCH,11000,0
+BATCH,12000,0
+BATCH,13000,0
+BATCH,14000,0
+BATCH,15000,0
+BATCH,16000,0
+BATCH,17000,0
+BATCH,18000,0
+BATCH,19000,0
+BATCH,20000,0
+PROBE,n=20000,wrong=0,mean_us=212.6771,sd_us=85.3955,heap_start=332784,heap_min_sampled=332784,stack_reserved=4096,process_stack

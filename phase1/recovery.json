@@ -1,0 +1,23 @@
+{
+  "scope": "[I] integrated ESP32 QEMU with simulated MQTT transport; [M] Fog SQLite trace ingestion",
+  "generated": 480,
+  "within_capacity": 30,
+  "beyond_capacity_generated": 450,
+  "beyond_capacity_recovered": 400,
+  "lost": 50,
+  "duplicate_deliveries": 1,
+  "unique_committed": 430,
+  "explicit_gap": [
+    [
+      431,
+      480
+    ]
+  ],
+  "cumulative_ack": 480,
+  "local_alerts": 480,
+  "parameter_ack_revisions": [
+    2,
+    2
+  ],
+  "reboot": "persistent revision 2; stale revision rejected"
+}

@@ -1,0 +1,10 @@
+INFO:     Started server process [66200]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:35543 (Press CTRL+C to quit)
+2026-12-29 18:35:53.294 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [66200]
+PASS local Fog API, SQL ordering, limit=1 history, invalid window/reset, request validation, dashboard render, voltage, model version and forecast [M]

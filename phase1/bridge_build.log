@@ -1,0 +1,7 @@
+Error initializing instance: Error loading hardware platform: discovery builtin:serial-discovery not found
+Error initializing instance: Error loading hardware platform: discovery builtin:mdns-discovery not found
+Error initializing instance: Error loading hardware platform: discovery builtin:dfu-discovery not found
+Error initializing instance: Error loading hardware platform: discovery builtin:serial-discovery not found
+Error initializing instance: Error loading hardware platform: discovery builtin:mdns-discovery not found
+Sketch uses 601921 bytes (45%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 59408 bytes (18%) of dynamic memory, leaving 268272 bytes for local variables. Maximum is 327680 bytes.

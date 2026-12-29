@@ -22,3 +22,20 @@ def hourly(h:Hour):
     return dict(wh=forecast([h.hour,h.weekday,h.month,*h.past_wh]))
 @app.get('/health')
 def health():return {'model':'EXP002','status':'ready'}
+
+@app.get('/registry/EXP003/latest')
+def latest_release():
+    from model_registry import cloud_release
+    return cloud_release()
+
+@app.get('/registry/parameters/meter01')
+def meter_parameters():
+    import json, os
+    from pathlib import Path
+    from model_registry import parameters
+    path=os.getenv('WATTMIND_PARAMETER_FILE')
+    if not path: raise HTTPException(404,'No parameter release configured')
+    return parameters(json.loads(Path(path).read_bytes()))
+
+from phase1_routes import router as exp006_router
+app.include_router(exp006_router)

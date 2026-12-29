@@ -1,0 +1,4 @@
+3ffc5528 00006400 b ring
+3f401d94 000036f0 d exp006::nodes
+3f405484 00000078 d exp006::roots
+3ffc52f4 00000208 b processTask(void*)::history

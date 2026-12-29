@@ -6,6 +6,7 @@ import paho.mqtt.client as mqtt
 HOST='h8210d29.aka.eu-central-1.emqxsl.com'
 SOURCE='m2i2a/equipe13/edge/meter01/mesures'
 ACK='m2i2a/equipe13/fog/meter01/ack'
+STATUS='m2i2a/equipe13/edge/meter01/status'
 DB=Path(__file__).with_name('wattmind.db')
 
 def connect_db(path):
@@ -13,6 +14,8 @@ def connect_db(path):
     db.execute('PRAGMA journal_mode=WAL')
     db.execute('PRAGMA synchronous=FULL')
     db.executescript("""
+    CREATE TABLE IF NOT EXISTS device_state(
+      device TEXT PRIMARY KEY, boot TEXT, online INTEGER, observed TEXT);
     CREATE TABLE IF NOT EXISTS readings(
       device TEXT, boot TEXT, seq INTEGER, body TEXT NOT NULL,
       received TEXT DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(device,boot,seq));
@@ -76,10 +79,20 @@ def client(db):
     c=mqtt.Client(mqtt.CallbackAPIVersion.VERSION2,client_id='wm13-fog-'+socket.gethostname()[:16],protocol=mqtt.MQTTv311)
     def connected(c,u,flags,reason,props):
         print('Connection:',reason,flush=True)
-        if not reason.is_failure: c.subscribe(SOURCE,1)
+        if not reason.is_failure: c.subscribe([(SOURCE,1),(STATUS,1)])
     def subscribed(c,u,mid,codes,props):
         print('Subscription:',*[str(x) for x in codes],flush=True)
     def receive(c,u,msg):
+        if msg.topic==STATUS:
+            try:
+                require(len(msg.payload)<=512)
+                d=json.loads(msg.payload)
+                require(isinstance(d,dict) and d.get('device')=='meter01' and type(d.get('online')) is bool and isinstance(d.get('boot_id'),str) and re.fullmatch('[0-9a-f]{16}',d['boot_id']))
+                with db:
+                    db.execute('INSERT OR REPLACE INTO device_state VALUES(?,?,?,CURRENT_TIMESTAMP)',(d['device'],d['boot_id'],int(d['online'])))
+            except (ValueError,TypeError,sqlite3.Error):
+                print('Invalid device status',flush=True)
+            return
         if msg.topic!=SOURCE or msg.retain: return
         try:
             ack=ingest(db,msg.payload)

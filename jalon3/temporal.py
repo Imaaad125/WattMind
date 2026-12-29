@@ -1,9 +1,12 @@
 """EXP003. Input is an ordered list of 1 to 31 consecutive valid windows."""
-import json,struct
+import json,struct,os
+from model_registry import active
 from pathlib import Path
 model=json.loads(Path(__file__).with_name('temporal.json').read_text())
 def predict_window(window):
     if not 1<=len(window)<=31:raise ValueError('Expected between 1 and 31 readings')
+    path=os.getenv('WATTMIND_FOG_REGISTRY')
+    current=active(path) if path else model
     r=window[-1]
     x=[r[k] for k in ('vrms_v','irms_a','power_w','temp_c')]
     for k in ('power_w','temp_c','vrms_v'):
@@ -11,14 +14,14 @@ def predict_window(window):
         x.extend([r[k]-sum(hist[-n:])/len(hist[-n:]) if hist else 0 for n in (1,5,30)])
     x=[struct.unpack('f',struct.pack('f',v))[0] for v in x]
     total=0
-    for tree in model['trees']:
+    for tree in current['trees']:
         i=0
         while tree[i][0]>=0:
             f,t,l,right,_=tree[i]
             i=l if x[f]<=t else right
         total+=tree[i][-1]
-    score=total/len(model['trees'])
-    return dict(model='EXP003',score=score,anomaly=int(score>=model['threshold']))
+    score=total/len(current['trees'])
+    return dict(model='EXP003',score=score,anomaly=int(score>=current['threshold']))
 if __name__=='__main__':
     import csv
     history=[]

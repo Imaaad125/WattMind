@@ -6,13 +6,16 @@ from ai import predict,forecast
 from fog import DB,connect_db
 demo=os.getenv('WM_MODE','demo')=='demo'
 path=DB.with_name('demo.db') if demo else DB
+path=os.environ.get('WATTMIND_DB',path)
 connect_db(path).close()
 app=FastAPI(title='WattMind • NEXUS 13',version='2.0')
 def rows(sql,*args):
     with closing(sqlite3.connect(path)) as db:return db.execute(sql,args).fetchall()
 @app.get('/health')
 def health():
-    return dict(mode='Simulation' if demo else 'EMQX database',model='EXP-002',records=rows('select count(*) from readings')[0][0],gap_reports=rows('select count(*) from gaps')[0][0])
+    status=rows('SELECT online,observed FROM device_state WHERE device=?','meter01')
+    return dict(device_status=('Online' if status[0][0] else 'Offline') if status else 'Unknown',
+                status_observed=status[0][1] if status else None,mode='Simulation' if demo else 'EMQX database',model='EXP-002',records=rows('select count(*) from readings')[0][0],gap_reports=rows('select count(*) from gaps')[0][0])
 @app.get('/measurements')
 def measurements(limit:int=Query(120,ge=1,le=1000)):
     data=[]
@@ -21,6 +24,20 @@ def measurements(limit:int=Query(120,ge=1,le=1000)):
         d['temporal_prediction']=None
         d.update(fog_prediction=predict(d),received=received)
         data.append(d)
+    # Reconstruct recent records by acquisition sequence even after out-of-order arrival.
+    from phase1_inference import predict_history,matching_window
+    for boot in {item['boot_id'] for item in data}:
+        items=[item for item in data if item['boot_id']==boot]
+        by_seq={}
+        # Bound each indexed query to the model history, including sparse replays.
+        for item in items:
+            seq=item['seq']
+            if any(k not in by_seq for k in range(max(1,seq-32),seq+1)):
+                for body, in rows('select body from readings where device=? and boot=? and seq between ? and ?',item['device'],boot,max(1,seq-32),seq):
+                    record=json.loads(body)
+                    by_seq[record['seq']]=record
+            window=matching_window(by_seq,item)
+            item['fog_exp006']=predict_history(window) if window else None
     history=[]
     previous=None
     for item in reversed(data):
@@ -69,3 +86,6 @@ class Sequence(BaseModel):
 def sequence(data:Sequence):
     """Ordered consecutive valid readings of a single boot, oldest first."""
     return predict_window([r.model_dump() for r in data.readings])
+
+from phase1_routes import router as exp006_router
+app.include_router(exp006_router)

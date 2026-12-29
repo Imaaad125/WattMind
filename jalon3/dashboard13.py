@@ -1,7 +1,9 @@
+import os
+from phase1_status import telemetry_status
 import streamlit as st
 import requests,pandas as pd
 st.set_page_config(page_title='WattMind | NEXUS 13',layout='wide')
-url='http://127.0.0.1:8773'
+url=os.environ.get('WATTMIND_API_URL','http://127.0.0.1:8773')
 def get(path):
     r=requests.get(url+path,timeout=3)
     r.raise_for_status()
@@ -19,13 +21,17 @@ def refresh():
         st.warning('Waiting for the local API on port 8773.')
         return
     st.caption(f"{h['mode']}   •   {h['records']} unique readings   •   {h['gap_reports']} gap reports   •   Refresh every 2 seconds")
+    st.caption(f"Last broker device status: {h.get('device_status','Unknown')} • observed UTC: {h.get('status_observed') or 'unavailable'}")
     if not data:
         st.info('Waiting for the first measurement.')
         return
     d=data[0]
     def fmt(v,unit):return '—' if v is None else f'{v:.2f} {unit}'
-    for col,(title,k,unit) in zip(st.columns(4),[('Power','power_w','W'),('Current','irms_a','A'),('Temperature','temp_c','°C'),('Energy since boot','energy_wh_boot','Wh')]):
+    for col,(title,k,unit) in zip(st.columns(5),[('Voltage','vrms_v','V'),('Power','power_w','W'),('Current','irms_a','A'),('Temperature','temp_c','°C'),('Energy since boot','energy_wh_boot','Wh')]):
         col.metric(title,fmt(d[k],unit),border=True)
+    freshness,age=telemetry_status(d)
+    st.caption(f"API connected • latest database arrival: {freshness} ({age} s) • sensor quality: {d['quality']} • Edge model: {d.get('ai_version','unreported')}")
+    if freshness=='Stale': st.warning('Telemetry arrival is stale. Check broker and device status.')
     a,b=st.columns([2,1])
     with a:
         st.subheader('Power · W')
@@ -38,6 +44,8 @@ def refresh():
         st.write('Committed through',next((x['committed'] for x in progress if x['boot_id']==d['boot_id']),'—'))
         (st.error if d['alert'] else st.success)('Threshold alert' if d['alert'] else 'Threshold clear')
         st.write('EXP-002 anomaly decision', {0:'Normal',1:'Anomaly',None:'Unavailable'}[d['fog_prediction']])
+        st.write('EXP006 Fog decision', {0:'Normal',1:'Anomaly',None:'Unavailable'}[d.get('fog_exp006')])
+        st.write('Edge decision', {0:'Normal',1:'Anomaly'}.get(d.get('edge_ai'),'Unavailable'))
         st.write('EXP-003 temporal decision', {0:'Normal',1:'Anomaly',None:'Collecting history'}[d.get('temporal_prediction')])
     st.dataframe(df[['seq','vrms_v','irms_a','power_w','temp_c','quality','alert','fog_prediction','temporal_prediction']].tail(20).iloc[::-1],hide_index=True)
     st.download_button('Download readings',df.to_csv(index=False),'meter01.csv')
