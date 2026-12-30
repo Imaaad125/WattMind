@@ -17,3 +17,8 @@ class Window(BaseModel):
 def exp006(data:Window):
     """Supply consecutive valid windows from one boot after the last reset, oldest first."""
     return dict(model='EXP006',anomaly=predict_history([s.model_dump() for s in data.readings]))
+
+@router.post('/predict/EXP007/window')
+def exp007(data:Window):
+    from exp007_inference import predict_history as score
+    return dict(model='EXP007',anomaly=score([s.model_dump() for s in data.readings]))

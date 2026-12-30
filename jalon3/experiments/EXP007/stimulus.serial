@@ -1,0 +1,75 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[   432][E][Preferences.cpp:50] begin(): nvs_open failed: NOT_FOUND
+[BOOT] abb1d5afbbbc48eb ring=25600 bytes MQTT=0
+TRANS,1,410.377,0,0,1474672
+[AI] EXP007 predicted=0 us=618 heap=312380
+[EDGE] seq=1 V=228.8 I=1.99 P=410.4 E=0.1181 T=24.0 valid=1 tempValid=1 alert=0 rev=0
+TRANS,2,410.377,0,0,2471141
+[AI] EXP007 predicted=0 us=300 heap=312380
+[EDGE] seq=2 V=228.8 I=1.99 P=410.4 E=0.2321 T=24.0 valid=1 tempValid=1 alert=0 rev=0
+TRANS,3,410.377,0,0,3470363
+[AI] EXP007 predicted=0 us=96 heap=312380
+[EDGE] seq=3 V=228.8 I=1.99 P=410.4 E=0.3461 T=24.0 valid=1 tempValid=1 alert=0 rev=0
+TRANS,4,410.377,0,0,4470395
+[AI] EXP007 predicted=0 us=103 heap=312380
+[EDGE] seq=4 V=228.8 I=1.99 P=410.4 E=0.4601 T=24.0 valid=1 tempValid=1 alert=0 rev=0
+TRANS,5,410.377,0,0,5470358
+[AI] EXP007 predicted=0 us=50 heap=312380
+[EDGE] seq=5 V=228.8 I=1.99 P=410.4 E=0.5741 T=24.0 valid=1 tempValid=1 alert=0 rev=0
+TRANS,6,410.377,0,0,6470365
+[AI] EXP007 predicted=0 us=51 heap=312380
+[EDGE] seq=6 V=228.8 I=1.99 P=410.4 E=0.6881 T=24.0 valid=1 tempValid=1 alert=0 rev=0
+TRANS,7,4118.857,1,1,900289
+[AI] EXP007 predicted=1 us=98 heap=312380
+[EDGE] seq=7 V=228.8 I=20.00 P=4118.9 E=1.8322 T=24.0 valid=1 tempValid=1 alert=1 rev=0
+TRANS,8,410.377,0,0,1900309
+[AI] EXP007 predicted=0 us=68 heap=312380
+[EDGE] seq=8 V=228.8 I=1.99 P=410.4 E=1.9462 T=24.0 valid=1 tempValid=1 alert=0 rev=0
+TRANS,9,410.377,0,0,2900284
+[AI] EXP007 predicted=0 us=85 heap=312380
+[EDGE] seq=9 V=228.8 I=1.99 P=410.4 E=2.0602 T=24.0 valid=1 tempValid=1 alert=0 rev=0
+TRANS,10,410.377,0,0,3914596
+[AI] EXP007 predicted=0 us=92 heap=312380
+[EDGE] seq=10 V=228.8 I=1.99 P=410.4 E=2.1758 T=24.0 valid=1 tempValid=1 alert=0 rev=0
+TRANS,11,410.377,0,0,5000186
+[AI] EXP007 predicted=0 us=59 heap=312380
+[EDGE] seq=11 V=228.8 I=1.99 P=410.4 E=2.2996 T=24.0 valid=1 tempValid=1 alert=0 rev=0
+TRANS,12,4118.857,1,1,900422
+[AI] EXP007 predicted=1 us=61 heap=312380
+[EDGE] seq=12 V=228.8 I=20.00 P=4118.9 E=3.4437 T=24.0 valid=1 tempValid=1 alert=1 rev=0
+TRANS,13,4118.857,1,1,1900352
+[AI] EXP007 predicted=1 us=90 heap=312380
+[EDGE] seq=13 V=228.8 I=20.00 P=4118.9 E=4.5878 T=24.0 valid=1 tempValid=1 alert=1 rev=0
+TRANS,14,4118.857,1,1,2900314
+[AI] EXP007 predicted=1 us=63 heap=312380
+[EDGE] seq=14 V=228.8 I=20.00 P=4118.9 E=5.7319 T=24.0 valid=1 tempValid=1 alert=1 rev=0
+TRANS,15,4118.857,1,1,3900272
+[AI] EXP007 predicted=1 us=64 heap=312380
+[EDGE] seq=15 V=228.8 I=20.00 P=4118.9 E=6.8761 T=24.0 valid=1 tempValid=1 alert=1 rev=0
+TRANS,16,4118.857,1,1,4900241
+[AI] EXP007 predicted=1 us=65 heap=312380
+[EDGE] seq=16 V=228.8 I=20.00 P=4118.9 E=8.0202 T=24.0 valid=1 tempValid=1 alert=1 rev=0
+TRANS,17,4118.857,1,1,5900247
+[AI] EXP007 predicted=1 us=65 heap=312380
+[EDGE] seq=17 V=228.8 I=20.00 P=4118.9 E=9.1643 T=24.0 valid=1 tempValid=1 alert=1 rev=0
+TRANS,18,410.377,0,0,6900247
+[AI] EXP007 predicted=0 us=65 heap=312380
+[EDGE] seq=18 V=228.8 I=1.99 P=410.4 E=9.2783 T=24.0 valid=1 tempValid=1 alert=0 rev=0
+TRANS,19,410.377,0,0,7900246
+[AI] EXP007 predicted=0 us=66 heap=312380
+[EDGE] seq=19 V=228.8 I=1.99 P=410.4 E=9.3923 T=24.0 valid=1 tempValid=1 alert=0 rev=0
+TRANS,20,410.377,0,0,8900361
+[AI] EXP007 predicted=0 us=90 heap=312380
+[EDGE] seq=20 V=228.8 I=1.99 P=410.4 E=9.5063 T=24.0 valid=1 tempValid=1 alert=0 rev=0
+TRANS,21,410.377,0,0,9900327
+[AI] EXP007 predicted=0 us=67 heap=312380
+[EDGE] seq=21 V=228.8 I=1.99 P=410.4 E=9.6203 T=24.0 valid=1 tempValid=1 alert=0 rev=0

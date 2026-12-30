@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parents[1]
 def git(*args):return subprocess.check_output(['git','-C',str(root),*args])
 commit=git('rev-parse','HEAD').decode().strip()
 # Scope: executable Phase 1 implementation, reproduction inputs, setup and evidence.
-paths=['PHASE1_CHECKPOINT.md','phase1','jalon3/experiments/EXP006','jalon3/edge','jalon3/experiments/update_security/acl','jalon3/experiments/EXP005/check.cpp','jalon3/experiments/EXP005/inference.h','jalon3/experiments/EXP005/model.h','jalon3/experiments/EXP005/run.py','jalon3/experiments/EXP005/freeze.json','jalon3/models/EXP002/train.csv','jalon3/models/EXP002/uci_predictions.csv','jalon3/notebooks/WattMind_EXP002_Team13.ipynb']
+paths=['exp007','jalon3/experiments/EXP007','jalon3/exp007_inference.py','PHASE1_CHECKPOINT.md','phase1','jalon3/experiments/EXP006','jalon3/edge','jalon3/experiments/update_security/acl','jalon3/experiments/EXP005/check.cpp','jalon3/experiments/EXP005/inference.h','jalon3/experiments/EXP005/model.h','jalon3/experiments/EXP005/run.py','jalon3/experiments/EXP005/freeze.json','jalon3/models/EXP002/train.csv','jalon3/models/EXP002/uci_predictions.csv','jalon3/notebooks/WattMind_EXP002_Team13.ipynb']
 paths += ['jalon3/'+f for f in ('api.py','fog.py','fog_forward.py','cloud.py','dashboard13.py','demo.py','run13.py','requirements.txt','test_fog.py','ai.py','model_data.h','forecast.json','temporal.json','temporal.py','model_registry.py','relay_parameters.py','phase1_features.py','phase1_inference.py','phase1_routes.py','phase1_status.py','compose.yaml','Dockerfile','.dockerignore','examples.csv','edge_metrics.csv','uci_metrics.csv')]
 names=git('ls-tree','-r','--name-only',commit,'--',*paths).decode().splitlines()
 assert all(any(n==path or n.startswith(path+'/') for n in names) for path in paths)
@@ -17,7 +17,7 @@ with zipfile.ZipFile(args.output,'x',compression=zipfile.ZIP_DEFLATED) as z:
     for name in names:
         f=Path(name)
         assert f.name!='wm_private.h' and f.suffix not in ('.elf','.pem','.key','.db','.pyc')
-        if f.suffix=='.bin':assert f.name in ('exp006.bin','int8_candidate.bin')
+        if f.suffix=='.bin':assert f.name in ('exp006.bin','exp007.bin','int8_candidate.bin')
         body=git('show',commit+':'+name)
         if keys.search(body) or assignment.search(body):raise SystemExit('Sensitive indicator in '+name)
         z.writestr(name,body)

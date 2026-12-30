@@ -2,6 +2,7 @@
 import json, sqlite3, time, sys, requests
 from pathlib import Path
 from datetime import datetime, timezone
+from exp007_inference import predict_history as predict007
 from ai import predict
 from phase1_inference import predict_history, matching_window
 root=Path(__file__).resolve().parent
@@ -32,7 +33,7 @@ def main(n):
                 continue
             x={k:d[k] for k in ('vrms_v','irms_a','power_w','temp_c')}
             endpoint='/predict'
-            if d.get('ai_version')=='EXP006':
+            if d.get('ai_version') in ('EXP006','EXP007'):
                 recent=db.execute('SELECT body FROM readings WHERE device=? AND boot=? AND seq BETWEEN ? AND ?', (d['device'],d['boot_id'],max(1,d['seq']-32),d['seq']))
                 by_seq={r['seq']:r for body, in recent for r in [json.loads(body)]}
                 window=matching_window(by_seq,d)
@@ -41,8 +42,8 @@ def main(n):
                     cursor=rid
                     continue
                 x={'readings':[{k:r[k] for k in ('vrms_v','irms_a','power_w','temp_c')} for r in window]}
-                endpoint='/predict/EXP006/window'
-                fog=predict_history(window)
+                endpoint=f"/predict/{d['ai_version']}/window"
+                fog=(predict007 if d['ai_version']=='EXP007' else predict_history)(window)
             else:
                 fog=predict(d)
             start=time.perf_counter()

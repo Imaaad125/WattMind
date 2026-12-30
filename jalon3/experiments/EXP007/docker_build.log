@@ -1,0 +1,47 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 713B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 1.9s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 209B done
+#3 DONE 0.0s
+
+#4 [stage-0 1/8] FROM docker.io/library/python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 589.33kB 0.0s done
+#5 DONE 0.0s
+
+#6 [stage-0 2/8] WORKDIR /service
+#6 CACHED
+
+#7 [stage-0 3/8] RUN --mount=type=secret,id=pip_ca,target=/run/secrets/pip_ca if [ -f /run/secrets/pip_ca ]; then export PIP_CERT=/run/secrets/pip_ca; fi; python -m pip install --no-cache-dir "fastapi>=0.115,<1" "uvicorn>=0.30,<1"
+#7 CACHED
+
+#8 [stage-0 4/8] COPY --chmod=0444 temporal.json model_registry.py ai.py forecast.json model_data.h cloud.py ./
+#8 CACHED
+
+#9 [stage-0 5/8] COPY --chmod=0444 phase1_features.py phase1_inference.py phase1_routes.py exp007_inference.py ./
+#9 DONE 1.6s
+
+#10 [stage-0 6/8] RUN mkdir -p edge && chmod 0755 edge
+#10 DONE 0.5s
+
+#11 [stage-0 7/8] COPY --chmod=0444 edge/exp006.bin ./edge/exp006.bin
+#11 DONE 0.3s
+
+#12 [stage-0 8/8] COPY --chmod=0444 edge/exp007.bin ./edge/exp007.bin
+#12 DONE 0.3s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 0.9s done
+#13 writing image sha256:351ed8fdaa089d046b3b21b451778643b2642b725dd365a567e44eee94fb3c85 done
+#13 naming to docker.io/library/wattmind-exp007:verified done
+#13 DONE 0.9s

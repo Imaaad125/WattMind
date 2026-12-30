@@ -26,6 +26,7 @@ def measurements(limit:int=Query(120,ge=1,le=1000)):
         data.append(d)
     # Reconstruct recent records by acquisition sequence even after out-of-order arrival.
     from phase1_inference import predict_history,matching_window
+    from exp007_inference import predict_history as predict007
     for boot in {item['boot_id'] for item in data}:
         items=[item for item in data if item['boot_id']==boot]
         by_seq={}
@@ -37,6 +38,7 @@ def measurements(limit:int=Query(120,ge=1,le=1000)):
                     record=json.loads(body)
                     by_seq[record['seq']]=record
             window=matching_window(by_seq,item)
+            item['fog_exp007']=predict007(window) if window else None
             item['fog_exp006']=predict_history(window) if window else None
     history=[]
     previous=None

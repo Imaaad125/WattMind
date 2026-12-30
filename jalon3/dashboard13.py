@@ -44,7 +44,8 @@ def refresh():
         st.write('Committed through',next((x['committed'] for x in progress if x['boot_id']==d['boot_id']),'—'))
         (st.error if d['alert'] else st.success)('Threshold alert' if d['alert'] else 'Threshold clear')
         st.write('EXP-002 anomaly decision', {0:'Normal',1:'Anomaly',None:'Unavailable'}[d['fog_prediction']])
-        st.write('EXP006 Fog decision', {0:'Normal',1:'Anomaly',None:'Unavailable'}[d.get('fog_exp006')])
+        version='EXP006' if d.get('ai_version')=='EXP006' else 'EXP007'
+        st.write(version+' Fog decision', {0:'Normal',1:'Anomaly',None:'Unavailable'}[d.get('fog_'+version.lower())])
         st.write('Edge decision', {0:'Normal',1:'Anomaly'}.get(d.get('edge_ai'),'Unavailable'))
         st.write('EXP-003 temporal decision', {0:'Normal',1:'Anomaly',None:'Collecting history'}[d.get('temporal_prediction')])
     st.dataframe(df[['seq','vrms_v','irms_a','power_w','temp_c','quality','alert','fog_prediction','temporal_prediction']].tail(20).iloc[::-1],hide_index=True)

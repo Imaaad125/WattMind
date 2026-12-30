@@ -26,5 +26,7 @@ static void run_probe(){
     minimum=std::min(minimum,(unsigned)ESP.getFreeHeap());
     if(n%1000==0){Serial.printf("BATCH,%u,%u\n",n,wrong);delay(1);}
   }
-  Serial.printf("PROBE,n=%u,wrong=%u,mean_us=%.4f,sd_us=%.4f,heap_start=%u,heap_min_sampled=%u,stack_reserved=4096,process_stack_free_min=%u\n",n,wrong,mean,sqrt(m2/(n-1)),heap,minimum,unsigned(uxTaskGetStackHighWaterMark(processor)));
+  Serial.printf("TIMING,n=%u,mean_us=%.4f,sd_us=%.4f\n",n,mean,sqrt(m2/(n-1)));
+  Serial.printf("MEM,heap=%u,min=%u,stack_free=%u,reserved=4096,history=%u\n",heap,minimum,unsigned(uxTaskGetStackHighWaterMark(processor)),unsigned(sizeof(exp007::History)));
+  Serial.printf("PROBE,n=%u,wrong=%u\n",n,wrong); Serial.flush();
 }

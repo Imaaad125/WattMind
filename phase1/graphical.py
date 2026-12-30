@@ -7,7 +7,7 @@ args=p.parse_args()
 root=Path(__file__).resolve().parents[1]/'jalon3/edge'
 dst=args.destination
 dst.mkdir(parents=True,exist_ok=False)
-for name in ('sketch.ino','model_data.h','exp006.h','exp006_model.h','diagram.json','libraries.txt','wokwi.toml'):
+for name in ('sketch.ino','model_data.h','exp007.h','exp007_model.h','diagram.json','libraries.txt','wokwi.toml'):
     shutil.copyfile(root/name,dst/name)
 source=(dst/'sketch.ino').read_text()
 assert '#define WM_ENABLE_MQTT 0' in source and '#define WM_MQTT_PASS ""' in source

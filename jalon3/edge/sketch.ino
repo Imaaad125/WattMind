@@ -1,6 +1,6 @@
 // WattMind / NEXUS 13 / Jalon 3 / virtual RMS proxies only.
 #include "model_data.h"
-#include "exp006.h"
+#include "exp007.h"
 #include <Preferences.h>
 #include <Arduino.h>
 #include <ArduinoJson.h>
@@ -159,7 +159,7 @@ static void processTask(void *) {
   Config cfg = initialConfig;
   Preferences storage;
   const bool writable = storage.begin("wm13cfg", false);
-  static exp006::History history;
+  static exp007::History history;
   float energy = 0;
   uint32_t seq = 0;
   bool alert = false;
@@ -216,10 +216,10 @@ static void processTask(void *) {
       float features[40];
       r.historyUsed = history.count + 1;
       history.features(row, features);
-      r.temporal = exp006::decision(features);
+      r.temporal = exp007::decision(features);
     }
     r.infer_us = micros() - before;
-    Serial.printf("[AI] EXP006 predicted=%d us=%lu heap=%lu\n", r.temporal,
+    Serial.printf("[AI] EXP007 predicted=%d us=%lu heap=%lu\n", r.temporal,
                   (unsigned long)r.infer_us, (unsigned long)ESP.getFreeHeap());
     Serial.printf("[EDGE] seq=%lu V=%.1f I=%.2f P=%.1f E=%.4f T=%.1f valid=%d "
                   "tempValid=%d alert=%d rev=%lu\n",
@@ -313,7 +313,7 @@ static bool sendRecord(const Record &r) {
   d["ai_history"] = r.historyUsed;
   d["exp002_fallback"] = r.ai;
   d["inference_us"] = r.infer_us;
-  d["ai_version"] = "EXP006";
+  d["ai_version"] = "EXP007";
   d["model_rev"] = r.rev;
   d["dropped"] = dropTotal;
   const int64_t startUs = esp_timer_get_time();

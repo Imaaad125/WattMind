@@ -1,0 +1,11 @@
+{
+  "scope": "[I] QEMU, first high ADC sample to completed EXP007 decision",
+  "spike_delay_ms": 900.289,
+  "overload_delay_ms": 900.422,
+  "normal_w": 410.377,
+  "critical_w": 4118.857,
+  "correct_recovery_windows": [
+    8,
+    18
+  ]
+}
