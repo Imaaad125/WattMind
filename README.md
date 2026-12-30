@@ -6,6 +6,7 @@ Residential electricity monitoring and anomaly detection using simulated ESP32, 
 
 ## Milestones
 
+- [Jalon 1](jalon1/) - project sheet and initial Gantt.
 - [Jalon 2](jalon2/) - architecture and initial prototype.
 - [Jalon 3](jalon3/) - integrated implementation, updated to EXP007.
 - [Milestone reports](reports/) - historical reports, not the final report.
