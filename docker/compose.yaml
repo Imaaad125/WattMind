@@ -1,0 +1,7 @@
+services:
+  inference:
+    build:
+      context: ../jalon3
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8877:8080"

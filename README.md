@@ -11,6 +11,7 @@ Residential electricity monitoring and anomaly detection using simulated ESP32, 
 - [Jalon 3](jalon3/) - integrated implementation, updated to EXP007.
 - [Milestone reports](reports/) - historical reports, not the final report.
 - [Wokwi source](wokwi/) and [model snapshots](models/).
+- [Cloud service](cloud/) and [Docker deployment](docker/).
 
 The canonical reproduction tree is 02_Code_Source. The root edge/ and fog/ folders are historical prototypes. The final report is a separate deliverable.
 
