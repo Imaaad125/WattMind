@@ -1,5 +1,7 @@
 // WattMind / NEXUS 13 / Jalon 3 / virtual RMS proxies only.
 #include "model_data.h"
+#include "exp007.h"
+#include <Preferences.h>
 #include <Arduino.h>
 #include <ArduinoJson.h>
 #include <DHTesp.h>
@@ -15,11 +17,26 @@
 #include <math.h>
 #include <time.h>
 
-// Default OFFLINE: safe local demo. Set MQTT_ENABLED=false after configuration.
-static constexpr bool MQTT_ENABLED = false, USE_TLS = true;
-static const char MQTT_HOST[] = "h8210d29.aka.eu-central-1.emqxsl.com";
+// Default OFFLINE: safe local demo. Enable MQTT only in a private configured copy.
+#if __has_include("wm_private.h")
+#include "wm_private.h"
+#endif
+#ifndef WM_ENABLE_MQTT
+#define WM_ENABLE_MQTT 0
+#endif
+#ifndef WM_MQTT_USER
+#define WM_MQTT_USER ""
+#endif
+#ifndef WM_MQTT_PASS
+#define WM_MQTT_PASS ""
+#endif
+static constexpr bool MQTT_ENABLED = WM_ENABLE_MQTT, USE_TLS = true;
+#ifndef WM_MQTT_HOST
+#define WM_MQTT_HOST ""
+#endif
+static const char MQTT_HOST[] = WM_MQTT_HOST;
 static constexpr uint16_t MQTT_PORT = 8883;
-static const char MQTT_USER[] = "wm23-edge", MQTT_PASS[] = "",
+static const char MQTT_USER[] = WM_MQTT_USER, MQTT_PASS[] = WM_MQTT_PASS,
                   ROOT_CA[] = R"PEM(-----BEGIN CERTIFICATE-----
 MIIDjjCCAnagAwIBAgIQAzrx5qcRqaC7KGSxHQn65TANBgkqhkiG9w0BAQsFADBh
 MQswCQYDVQQGEwJVUzEVMBMGA1UEChMMRGlnaUNlcnQgSW5jMRkwFwYDVQQLExB3
@@ -55,6 +72,7 @@ struct Temp {
 };
 struct Window {
   uint64_t end;
+  uint32_t interval;
   uint32_t duration;
   float v, i;
   bool valid;
@@ -69,9 +87,12 @@ struct Record {
   uint32_t seq, window, age, rev;
   float v, i, p, e, t;
   bool valid, tempValid, alert;
-  int8_t ai;
+  int8_t ai, temporal;
+  uint8_t historyUsed;
   uint32_t infer_us;
 };
+static Config initialConfig{0, INITIAL_LIMIT};
+static QueueHandle_t qApplied;
 static QueueHandle_t qTemp, qWindow, qRecord, qConfig;
 static TaskHandle_t acquireHandle;
 static TimerHandle_t sampleTimer;
@@ -111,7 +132,7 @@ static void temperatureTask(void *) {
 }
 static void acquireTask(void *) {
   uint64_t start = nowMs();
-  uint32_t n = 0;
+  uint32_t n = 0, interval = 0;
   float sv = 0, si = 0;
   bool ok = true;
   for (;;) {
@@ -124,7 +145,7 @@ static void acquireTask(void *) {
     si += i;
     n++;
     if (end - start >= 1000) {
-      Window w{end, (uint32_t)(end - start), sv / n * 260.0f / 4095.0f,
+      Window w{end, ++interval, (uint32_t)(end - start), sv / n * 260.0f / 4095.0f,
                si / n * 20.0f / 4095.0f,
                ok && n >= 9 && n <= 11 && end - start <= 1200};
       if (xQueueSend(qWindow, &w, 0) != pdPASS)
@@ -138,7 +159,10 @@ static void acquireTask(void *) {
 }
 static void processTask(void *) {
   Window w;
-  Config cfg{0, INITIAL_LIMIT};
+  Config cfg = initialConfig;
+  Preferences storage;
+  const bool writable = storage.begin("wm13cfg", false);
+  static exp007::History history;
   float energy = 0;
   uint32_t seq = 0;
   bool alert = false;
@@ -147,8 +171,13 @@ static void processTask(void *) {
       continue;
     Config incoming;
     if (xQueueReceive(qConfig, &incoming, 0) == pdPASS &&
-        incoming.rev > cfg.rev)
-      cfg = incoming;
+        incoming.rev >= cfg.rev) {
+      if (incoming.rev > cfg.rev && writable &&
+          storage.putBytes("active", &incoming, sizeof(incoming)) == sizeof(incoming))
+        cfg = incoming;
+      if (incoming.rev == cfg.rev && incoming.limit == cfg.limit)
+        xQueueOverwrite(qApplied, &cfg);
+    }
     Temp t{};
     bool have = xQueuePeek(qTemp, &t, 0) == pdPASS;
     uint64_t age = have && w.end >= t.ms ? w.end - t.ms : 0;
@@ -166,7 +195,7 @@ static void processTask(void *) {
     uint64_t lag = nowMs() - w.end;
     Record r{w.end,
              epoch >= 1700000000 ? int64_t(epoch) - int64_t(lag / 1000) : 0,
-             ++seq,
+             w.interval,
              w.duration,
              have ? (uint32_t)(age > UINT32_MAX ? UINT32_MAX : age)
                   : UINT32_MAX,
@@ -179,10 +208,21 @@ static void processTask(void *) {
              w.valid,
              tv,
              alert};
-    uint32_t before = micros();
+    uint32_t before;
     r.ai = (w.valid && tv) ? wattmind::predict(w.v, w.i, p, t.c) : -1;
+    if (!w.valid || !tv || w.interval != seq + 1) history.reset();
+    seq = w.interval;
+    before = micros();
+    r.temporal = -1;
+    if (w.valid && tv) {
+      const float row[4] = {w.v, w.i, p, t.c};
+      float features[40];
+      r.historyUsed = history.count + 1;
+      history.features(row, features);
+      r.temporal = exp007::decision(features);
+    }
     r.infer_us = micros() - before;
-    Serial.printf("[AI] EXP002 predicted=%d us=%lu heap=%lu\n", r.ai,
+    Serial.printf("[AI] EXP007 predicted=%d us=%lu heap=%lu\n", r.temporal,
                   (unsigned long)r.infer_us, (unsigned long)ESP.getFreeHeap());
     Serial.printf("[EDGE] seq=%lu V=%.1f I=%.2f P=%.1f E=%.4f T=%.1f valid=%d "
                   "tempValid=%d alert=%d rev=%lu\n",
@@ -272,9 +312,11 @@ static bool sendRecord(const Record &r) {
   d["quality"] =
       !r.valid ? "invalid_window" : (!r.tempValid ? "temp_invalid" : "ok");
   d["alert"] = r.alert;
-  d["edge_ai"] = r.ai;
+  d["edge_ai"] = r.temporal;
+  d["ai_history"] = r.historyUsed;
+  d["exp002_fallback"] = r.ai;
   d["inference_us"] = r.infer_us;
-  d["ai_version"] = "EXP002";
+  d["ai_version"] = "EXP007";
   d["model_rev"] = r.rev;
   d["dropped"] = dropTotal;
   const int64_t startUs = esp_timer_get_time();
@@ -346,18 +388,55 @@ static void callback(char *topic, byte *payload, unsigned int len) {
         !d["power_limit_w"].is<float>())
       return;
     Config c{d["model_rev"], d["power_limit_w"]};
-    static uint32_t accepted = 0;
-    if (c.rev <= accepted || !isfinite(c.limit) || c.limit < 100 ||
+    static Config accepted = initialConfig;
+    if (!c.rev || c.rev < accepted.rev || (c.rev == accepted.rev && c.limit != accepted.limit) || !isfinite(c.limit) || c.limit < 100 ||
         c.limit > 4680)
       return;
-    accepted = c.rev;
+    accepted = c;
     xQueueOverwrite(qConfig, &c); // telemetry confirms actual applied revision
+  }
+}
+static void serviceBacklog(uint32_t now) {
+  static Config pendingAck{};
+  Config applied;
+  if (xQueueReceive(qApplied, &applied, 0) == pdPASS) pendingAck = applied;
+  if (pendingAck.rev) {
+    StaticJsonDocument<192> d;
+    identity(d);
+    d["model_rev"] = pendingAck.rev;
+    d["applied"] = true;
+    if (publishDoc(modelAck, d)) pendingAck.rev = 0;
+  }
+  if (now - lastProgress >= 5000) {
+    cursor = acked;
+    lastProgress = now;
+  }
+  if (now - lastSend >= 200) {
+    lastSend = now;
+    bool found = false;
+    for (uint32_t j = 0; j < count; j++) {
+      const Record &x = ring[(head + j) % CAP];
+      if (x.seq > cursor) {
+        found = true;
+        if (sendRecord(x)) {
+          cursor = x.seq;
+          if (cursor > highestSent)
+            highestSent = cursor;
+
+        }
+        break;
+      }
+    }
+    if (!found && gapFirst && cursor < gapLast && sendGap()) {
+      cursor = gapLast;
+      if (cursor > highestSent)
+        highestSent = cursor;
+    }
   }
 }
 static void commTask(void *) {
   uint32_t wifiAttempt = 0, mqttAttempt = 0;
   bool started = false, ntp = false;
-  uint32_t announcedRev = 0;
   Record r;
   if (MQTT_ENABLED) {
     WiFi.mode(WIFI_STA);
@@ -430,40 +509,7 @@ static void commTask(void *) {
         }
         if (mqtt.connected() && subscribed) {
           mqtt.loop();
-          now = millis();
-          if (now - lastProgress >= 5000) {
-            cursor = acked;
-            lastProgress = now;
-          }
-          if (now - lastSend >= 200) {
-            lastSend = now;
-            bool found = false;
-            for (uint32_t j = 0; j < count; j++) {
-              const Record &x = ring[(head + j) % CAP];
-              if (x.seq > cursor) {
-                found = true;
-                if (sendRecord(x)) {
-                  cursor = x.seq;
-                  if (cursor > highestSent)
-                    highestSent = cursor;
-                  if (x.rev > announcedRev) {
-                    StaticJsonDocument<192> d;
-                    identity(d);
-                    d["model_rev"] = x.rev;
-                    d["applied"] = true;
-                    if (publishDoc(modelAck, d))
-                      announcedRev = x.rev;
-                  }
-                }
-                break;
-              }
-            }
-            if (!found && gapFirst && cursor < gapLast && sendGap()) {
-              cursor = gapLast;
-              if (cursor > highestSent)
-                highestSent = cursor;
-            }
-          }
+          serviceBacklog(millis());
         }
       }
     }
@@ -485,11 +531,21 @@ void setup() {
   snprintf(modelTopic, sizeof(modelTopic), "%s/fog/%s/commande/modele", BASE,
            DEVICE);
   snprintf(modelAck, sizeof(modelAck), "%s/edge/%s/ack_modele", BASE, DEVICE);
+  Preferences storage;
+  if (storage.begin("wm13cfg", true)) {
+    Config stored{};
+    if (storage.getBytesLength("active") == sizeof(stored) &&
+        storage.getBytes("active", &stored, sizeof(stored)) == sizeof(stored) &&
+        stored.rev && isfinite(stored.limit) && stored.limit >= 100 && stored.limit <= 4680)
+      initialConfig = stored;
+    storage.end();
+  }
+  qApplied = xQueueCreate(1, sizeof(Config));
   qTemp = xQueueCreate(1, sizeof(Temp));
   qWindow = xQueueCreate(8, sizeof(Window));
   qRecord = xQueueCreate(32, sizeof(Record));
   qConfig = xQueueCreate(1, sizeof(Config));
-  if (!qTemp || !qWindow || !qRecord || !qConfig)
+  if (!qApplied || !qTemp || !qWindow || !qRecord || !qConfig)
     fatal("Queue allocation failed");
   if (xTaskCreate(acquireTask, "acquire", 3072, nullptr, 3, &acquireHandle) !=
           pdPASS ||

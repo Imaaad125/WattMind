@@ -1,0 +1,9 @@
+{
+  "host": "[private broker redacted]",
+  "port": 8883,
+  "scope": "PC to broker TLS handshake only; not MQTT authentication or ACL verification",
+  "tls": "PASS",
+  "version": "TLSv1.3",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "peer_sha256": "1b1596c683f76e67c15cd5f7fe784044fdcd59d0deab8965bc1ccefdca1ac254"
+}

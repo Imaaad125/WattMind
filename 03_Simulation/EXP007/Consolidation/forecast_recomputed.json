@@ -1,0 +1,35 @@
+{
+  "source": "archived predictions, recomputed independently",
+  "metrics": {
+    "Yesterday": {
+      "n": 7058,
+      "MAE_Wh": 554.8589402096911,
+      "MAPE_pct": 68.96030734609712,
+      "WAPE_pct": 52.80783616442266
+    },
+    "Last week": {
+      "n": 7058,
+      "MAE_Wh": 576.1859355813734,
+      "MAPE_pct": 75.08589144170647,
+      "WAPE_pct": 54.837599759907945
+    },
+    "Previous hour": {
+      "n": 7058,
+      "MAE_Wh": 405.7772078964768,
+      "MAPE_pct": 45.340985264810435,
+      "WAPE_pct": 38.619214292115274
+    },
+    "Boosting": {
+      "n": 7058,
+      "MAE_Wh": 325.1333449684885,
+      "MAPE_pct": 36.50356096943889,
+      "WAPE_pct": 30.944060135713066
+    }
+  },
+  "date_first": "2010-01-01 00:00:00",
+  "date_last": "2010-11-26 20:00:00",
+  "unique_hours": 7058,
+  "MAE_improvement_vs_day_pct": 41.402522081447444,
+  "MAPE_improvement_vs_day_pct": 47.06583776340312,
+  "scope": "rolling one-hour historical test, not monthly-ahead prediction"
+}

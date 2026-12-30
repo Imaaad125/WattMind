@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "checks": 13,
+  "scope": "remote EMQX MQTT5 PC clients, authorized two-way delivery and unauthorized negative tests",
+  "acl_sha256": "ac1b617dc69c9f2e9b260847faba7b538b4ee0025ad25cc816206cb92e0eb7e0",
+  "remaining": "ESP32 authenticated connection and operational end-to-end test"
+}

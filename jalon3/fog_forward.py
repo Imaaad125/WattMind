@@ -2,7 +2,9 @@
 import json, sqlite3, time, sys, requests
 from pathlib import Path
 from datetime import datetime, timezone
+from exp007_inference import predict_history as predict007
 from ai import predict
+from phase1_inference import predict_history, matching_window
 root=Path(__file__).resolve().parent
 url='http://127.0.0.1:8877'
 def main(n):
@@ -30,10 +32,23 @@ def main(n):
                 cursor=rid
                 continue
             x={k:d[k] for k in ('vrms_v','irms_a','power_w','temp_c')}
-            fog=predict(d)
+            endpoint='/predict'
+            if d.get('ai_version') in ('EXP006','EXP007'):
+                recent=db.execute('SELECT body FROM readings WHERE device=? AND boot=? AND seq BETWEEN ? AND ?', (d['device'],d['boot_id'],max(1,d['seq']-32),d['seq']))
+                by_seq={r['seq']:r for body, in recent for r in [json.loads(body)]}
+                window=matching_window(by_seq,d)
+                if not window:
+                    print('Skipped row with incomplete Edge history',rid)
+                    cursor=rid
+                    continue
+                x={'readings':[{k:r[k] for k in ('vrms_v','irms_a','power_w','temp_c')} for r in window]}
+                endpoint=f"/predict/{d['ai_version']}/window"
+                fog=(predict007 if d['ai_version']=='EXP007' else predict_history)(window)
+            else:
+                fog=predict(d)
             start=time.perf_counter()
             try:
-                res=http.post(url+'/predict',json=x,timeout=3)
+                res=http.post(url+endpoint,json=x,timeout=3)
                 ms=(time.perf_counter()-start)*1000
                 res.raise_for_status()
             except requests.RequestException as e:
@@ -42,7 +57,7 @@ def main(n):
                 continue
             result=res.json()
             ok=result['anomaly']==fog==d['edge_ai'] and result['model'].replace('-','')==d['ai_version']
-            record=dict(rowid=rid,boot=d['boot_id'],seq=d['seq'],received_utc=received,reply_utc=datetime.now(timezone.utc).isoformat(),url=url+'/predict',inputs=x,edge=d['edge_ai'],edge_version=d['ai_version'],fog=fog,cloud=result,status=res.status_code,http_ms=ms,agreement=ok)
+            record=dict(rowid=rid,boot=d['boot_id'],seq=d['seq'],received_utc=received,reply_utc=datetime.now(timezone.utc).isoformat(),url=url+endpoint,inputs=x,edge=d['edge_ai'],edge_version=d['ai_version'],fog=fog,cloud=result,status=res.status_code,http_ms=ms,agreement=ok)
             print(json.dumps(record),file=f,flush=True)
             cursor=rid
             count+=1

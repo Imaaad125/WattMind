@@ -1,0 +1,19 @@
+user edge_a
+topic write m2i2a/equipe13/edge/meter01/mesures
+topic write m2i2a/equipe13/edge/meter01/status
+topic write m2i2a/equipe13/edge/meter01/alert
+topic write m2i2a/equipe13/edge/meter01/ack_modele
+topic read m2i2a/equipe13/fog/meter01/ack
+topic read m2i2a/equipe13/fog/meter01/commande/modele
+
+user edge_b
+topic write m2i2a/equipe13/edge/meter02/mesures
+topic read m2i2a/equipe13/fog/meter02/ack
+
+user fog
+topic read m2i2a/equipe13/edge/+/mesures
+topic read m2i2a/equipe13/edge/+/status
+topic read m2i2a/equipe13/edge/+/alert
+topic read m2i2a/equipe13/edge/+/ack_modele
+topic write m2i2a/equipe13/fog/+/ack
+topic write m2i2a/equipe13/fog/+/commande/modele

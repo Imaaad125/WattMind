@@ -1,0 +1,13 @@
+{
+  "rows": 20000,
+  "bytes": 7492,
+  "source": "training-only range calibration; frozen EXP006; single comparison; no threshold adjustment",
+  "changed": 57,
+  "accuracy_float": 0.98735,
+  "accuracy_int8": 0.9867,
+  "accuracy_loss_pp": 0.06499999999999284,
+  "f1_float": 0.9750320734234679,
+  "f1_int8": 0.9737776025236593,
+  "overload": 0.9848300970873787,
+  "spike": 0.95
+}

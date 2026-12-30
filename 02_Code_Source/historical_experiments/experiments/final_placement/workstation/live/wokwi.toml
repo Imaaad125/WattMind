@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = "build/live.ino.bin"
+elf = "build/live.ino.elf"

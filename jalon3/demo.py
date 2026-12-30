@@ -19,7 +19,7 @@ async def run():
     edge.on_message=ack
     edge.on_connect=lambda c,*_:c.subscribe(ACK,1)
     for c in [fog,edge]:c.connect('127.0.0.1',18884)
-    with open('test_predictions.csv') as f:data=list(csv.DictReader(f))
+    with (Path(__file__).resolve().parents[1]/'04_Donnees/EXP002/test_predictions.csv').open(encoding='utf-8') as f:data=list(csv.DictReader(f))
     n=0
     energy=0
     alert=False

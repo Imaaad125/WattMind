@@ -1,0 +1,63 @@
+{
+  "scope": "source inspection and frozen held-out CSV recomputation; not regenerated training",
+  "train_homes": 68,
+  "validation_homes": 27,
+  "test_homes": 44,
+  "overlap": {
+    "train_val": [],
+    "train_test": [],
+    "val_test": []
+  },
+  "distinct_seed_streams": [
+    749101,
+    749102,
+    749103,
+    749111,
+    749112,
+    749113
+  ],
+  "test_matches_expected_home_ranges": true,
+  "model_type": "GradientBoostingClassifier, 60 trees, depth 4",
+  "model_sha256_matches": true,
+  "matrix": [
+    [
+      30101,
+      301
+    ],
+    [
+      278,
+      12360
+    ]
+  ],
+  "n": 43040,
+  "precision": 0.9762262064607851,
+  "recall": 0.978002848551986,
+  "f1": 0.9771137199098778,
+  "event_counts": {
+    "normal": [
+      30402,
+      301
+    ],
+    "spike": [
+      541,
+      526
+    ],
+    "overload": [
+      8727,
+      8668
+    ],
+    "heat": [
+      1604,
+      1604
+    ],
+    "sag": [
+      1766,
+      1562
+    ]
+  },
+  "overload_recall": 0.9932393720637104,
+  "spike_recall": 0.9722735674676525,
+  "limitations": "All synthetic; no real-house generalization; generator design informed by earlier simulation failure.",
+  "identifier_mapping": "Legacy generator writes home=h+100. Audit corrected for offset.",
+  "status": "PASS source-level household separation and held-out recomputation"
+}

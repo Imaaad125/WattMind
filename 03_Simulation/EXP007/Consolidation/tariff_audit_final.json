@@ -1,0 +1,132 @@
+{
+  "scope": "[E] retrospective observed-hour monthly equivalent energy charge; quarterly tariff applied to 3x monthly energy then divided by 3; not complete month or actual invoice; excludes fixed fees and tax; 2016 tariff applied counterfactually to 2010 data",
+  "source": "CREG tariff 54 M, effective 2016-01-01, https://creg.gov.dz/en/pricing/ ; https://creg.gov.dz/wp-content/uploads/2021/11/Tarif-BT-BP-FR.pdf page 4",
+  "rates_DA_kWh": [
+    1.7787,
+    4.1789,
+    4.812,
+    5.4796
+  ],
+  "quarterly_breakpoints_kWh": [
+    125,
+    250,
+    1000
+  ],
+  "months": [
+    {
+      "month": "2010-01",
+      "hours": 574,
+      "calendar_hours": 744,
+      "actual_kWh": 793.419266666666,
+      "predicted_kWh": 758.1979411999387,
+      "actual_proxy_DA": 3972.3202136266627,
+      "predicted_proxy_DA": 3779.3214385991837,
+      "error_pct": 4.858590562901131
+    },
+    {
+      "month": "2010-02",
+      "hours": 658,
+      "calendar_hours": 672,
+      "actual_kWh": 902.8129000000015,
+      "predicted_kWh": 867.3613634383563,
+      "actual_proxy_DA": 4571.753566840008,
+      "predicted_proxy_DA": 4377.493327096817,
+      "error_pct": 4.249140661303483
+    },
+    {
+      "month": "2010-03",
+      "hours": 626,
+      "calendar_hours": 744,
+      "actual_kWh": 703.1599333333336,
+      "predicted_kWh": 669.930009560079,
+      "actual_proxy_DA": 3477.735170693335,
+      "predicted_proxy_DA": 3295.6484803854087,
+      "error_pct": 5.235783674454567
+    },
+    {
+      "month": "2010-04",
+      "hours": 713,
+      "calendar_hours": 720,
+      "actual_kWh": 733.5309666666673,
+      "predicted_kWh": 712.6482763136389,
+      "actual_proxy_DA": 3644.15628494667,
+      "predicted_proxy_DA": 3529.727494888215,
+      "error_pct": 3.140062640319214
+    },
+    {
+      "month": "2010-05",
+      "hours": 737,
+      "calendar_hours": 744,
+      "actual_kWh": 805.3971999999997,
+      "predicted_kWh": 750.5764663169836,
+      "actual_proxy_DA": 4037.954497119998,
+      "predicted_proxy_DA": 3737.558804830543,
+      "error_pct": 7.439303550936669
+    },
+    {
+      "month": "2010-06",
+      "hours": 708,
+      "calendar_hours": 720,
+      "actual_kWh": 683.5153333333332,
+      "predicted_kWh": 637.5428494648294,
+      "actual_proxy_DA": 3370.0906205333317,
+      "predicted_proxy_DA": 3118.1797979274784,
+      "error_pct": 7.474897590913664
+    },
+    {
+      "month": "2010-07",
+      "hours": 735,
+      "calendar_hours": 744,
+      "actual_kWh": 527.794433333333,
+      "predicted_kWh": 507.00617132851283,
+      "actual_proxy_DA": 2516.8023768933313,
+      "predicted_proxy_DA": 2402.8910164117187,
+      "error_pct": 4.526035159829332
+    },
+    {
+      "month": "2010-08",
+      "hours": 455,
+      "calendar_hours": 744,
+      "actual_kWh": 230.59890000000016,
+      "predicted_kWh": 207.4499313236724,
+      "actual_proxy_DA": 956.875240133334,
+      "predicted_proxy_DA": 845.4824028628449,
+      "error_pct": 11.641312534637988
+    },
+    {
+      "month": "2010-09",
+      "hours": 583,
+      "calendar_hours": 720,
+      "actual_kWh": 550.2851666666666,
+      "predicted_kWh": 524.6844736812313,
+      "actual_proxy_DA": 2640.042599266666,
+      "predicted_proxy_DA": 2499.761041983675,
+      "error_pct": 5.3136096107675455
+    },
+    {
+      "month": "2010-10",
+      "hours": 648,
+      "calendar_hours": 744,
+      "actual_kWh": 742.1603999999993,
+      "predicted_kWh": 709.4365149459677,
+      "actual_proxy_DA": 3691.4421278399955,
+      "predicted_proxy_DA": 3512.128327297925,
+      "error_pct": 4.85755415721481
+    },
+    {
+      "month": "2010-11",
+      "hours": 621,
+      "calendar_hours": 720,
+      "actual_kWh": 743.2597333333337,
+      "predicted_kWh": 717.883261888682,
+      "actual_proxy_DA": 3697.4660347733347,
+      "predicted_proxy_DA": 3558.413121845222,
+      "error_pct": 3.760762414593403
+    }
+  ],
+  "mean_error_pct": 5.681550232533801,
+  "within_10": 10,
+  "max_error_pct": 11.641312534637988,
+  "complete_months": 0,
+  "status": "PARTIAL R4"
+}

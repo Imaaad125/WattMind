@@ -1,0 +1,19 @@
+{
+  "scope": "Wokwi ESP32 remote EMQX to PC Fog application ACK RTT, indicative simulation timing",
+  "rtt_n": 177,
+  "mean_ms": 224.6849604519774,
+  "sd_ms": 22.03380494943085,
+  "last_ack": [
+    "177",
+    "0"
+  ],
+  "log_bytes": 120029,
+  "database_progress": [
+    [
+      "6f7d8531eab7ff7e",
+      177,
+      177,
+      0
+    ]
+  ]
+}

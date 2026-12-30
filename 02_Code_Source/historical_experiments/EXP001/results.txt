@@ -1,0 +1,50 @@
+scikit-learn 1.8.0 | seed 2302
+
+event       heat  normal  overload  sag  spike
+split                                         
+train       1220   10587      1084  999    110
+validation   235    2304       154  285     22
+test         248    2285       234  212     21
+
+         vrms_v    irms_a   power_w    temp_c
+count  14000.00  14000.00  14000.00  14000.00
+mean     227.07      4.39    897.44     26.78
+std        7.55      3.39    695.63      5.99
+min      186.22      0.60    122.78     19.45
+25%      227.30      2.34    480.52     22.95
+50%      228.83      3.03    617.70     26.28
+75%      230.22      5.38   1094.20     28.65
+max      236.95     20.00   4163.80     55.19
+
+Validation cutoff 0.65 F1 0.9978
+
+Nodes 305 | model array bytes assuming 8-byte nodes 2470
+
+         accuracy  precision  recall      f1    tn  fp   fn   tp
+model                                                           
+rule       0.8433     0.9623  0.3566  0.5204  2275  10  460  255
+forest     0.9980     0.9917  1.0000  0.9958  2279   6    0  715
+compact    0.9990     0.9958  1.0000  0.9979  2282   3    0  715
+Accuracy loss in percentage points -0.1
+Positive rate by event (normal = false positive rate)
+             rule  forest  compact
+event                            
+heat      0.0000  1.0000   1.0000
+normal    0.0044  0.0026   0.0013
+overload  1.0000  1.0000   1.0000
+sag       0.0000  1.0000   1.0000
+spike     1.0000  1.0000   1.0000
+
+Host array bytes 2470 | C++ and Python compact predictions match on 3000 test rows
+
+  model  stress_f1
+ forest     0.7109
+compact     0.7164
+
+Forecast horizon 1 hour | selected trees 110 | test rows 864
+            model  MAE_Wh  MAPE_percent
+   seasonal_naive 129.524        39.409
+gradient_boosting  70.150        20.493
+
+Outputs saved in WattMind_results.zip
+

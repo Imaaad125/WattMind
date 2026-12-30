@@ -20,3 +20,15 @@ venv/
 .ipynb_checkpoints/
 *.pcapng
 *.pcap
+
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+wm_private.h
+*.db
+*.sqlite*
+*.elf
+*.exe
+build/

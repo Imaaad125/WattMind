@@ -1,0 +1,41 @@
+{
+  "scope": "[I] ESP32 QEMU 9, DIO/40 MHz; deterministic alternating sensor readings, four actual RTOS tasks; local threshold alarm only",
+  "observations": 104,
+  "mean_ms": 901.4215384615385,
+  "sample_sd_ms": 9.85416184898945,
+  "max_ms": 1000.261,
+  "over_2s": 0,
+  "windows": 207,
+  "samples_per_window_range": [
+    10,
+    11
+  ],
+  "duration_ms_range": [
+    1000,
+    1098
+  ],
+  "task_order": [
+    "acquire",
+    "process",
+    "temperature",
+    "comm"
+  ],
+  "priorities": [
+    3,
+    2,
+    1,
+    1
+  ],
+  "minimum_observed_stack_free_bytes": [
+    1488,
+    1852,
+    2508,
+    7620
+  ],
+  "task_stack_reservations": [
+    3072,
+    4096,
+    3072,
+    8192
+  ]
+}

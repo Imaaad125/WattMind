@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = 'build/r6_450.ino.bin'
+elf = 'build/r6_450.ino.elf'

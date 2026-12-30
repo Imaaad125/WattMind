@@ -1,0 +1,27 @@
+{
+  "boot": "4c9e1413392ab785",
+  "generated": 238,
+  "last_generated": 238,
+  "stored": 238,
+  "missing_generated": [],
+  "reported_gaps": 0,
+  "last_ack": [
+    238,
+    0
+  ],
+  "max_observed_pending_at_ack": 74,
+  "largest_ack_silence_generation_interval": [
+    [
+      72,
+      72,
+      0
+    ],
+    [
+      147,
+      73,
+      74
+    ]
+  ],
+  "scope": "Fog receiver interruption, not WiFi or broker outage; exact wall clock interruption not instrumented",
+  "sha256_snapshot": "bfbcce6e4031f85f5a32c5e158e37a6b06135c4cff6fe5739f9ca51e53711820"
+}

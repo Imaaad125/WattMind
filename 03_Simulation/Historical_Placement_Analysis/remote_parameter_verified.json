@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": 3,
+  "boot_id": "51adbf3281e47f7b",
+  "revisions": [
+    0,
+    1,
+    2
+  ],
+  "scope": "live remote Fog-to-Wokwi ESP32 threshold update, stale revision rejection within same boot; not model weights, persistent revision or OTA",
+  "sha256": "027f16bc15f62c0aa9a3acfa8429a8001370b1c346ed2d0b80b48ead3eb0e26a"
+}

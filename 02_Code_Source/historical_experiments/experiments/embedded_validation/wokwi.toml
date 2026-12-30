@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = 'build/exp005_replay.ino.bin'
+elf = 'build/exp005_replay.ino.elf'
