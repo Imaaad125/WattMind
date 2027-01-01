@@ -1,0 +1,16 @@
+*
+!ai.py
+!cloud.py
+!model_data.h
+!forecast.json
+
+!temporal.json
+!model_registry.py
+
+!phase1_*.py
+!edge/
+edge/*
+!edge/exp006.bin
+
+!exp007_inference.py
+!edge/exp007.bin

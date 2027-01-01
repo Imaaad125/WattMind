@@ -1,0 +1,10 @@
+Linux 6.18.64 x86_64 GNU/Linux
+Python 3.12.14
+QEMU emulator version 7.1.0
+Cloud container image sha256:351ed8fdaa089d046b3b21b451778643b2642b725dd365a567e44eee94fb3c85
+VmHWM:	   52044 kB
+VmRSS:	   52044 kB
+b31b9277395ef8feca8d1d1e5716bd0b299a971b08842948b2d271f0c6e8749a  jalon3/edge/exp007.bin
+ebac609e887a885e3106565d84d96336cb6fc145076b64fdabff811e1bd263be  jalon3/edge/sketch.ino
+9c7e2722906b56e0aa08fda54be4b781c498f763758b56d98edefb21ee71af68  jalon3/edge/exp007_model.h
+704d9eacd5e146a25be694793a7e9b9cf592f99438005909ab117181746afd65  03_Simulation/EXP007/Placement_Comparison/inputs.csv

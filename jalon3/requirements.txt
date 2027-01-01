@@ -1,0 +1,6 @@
+paho-mqtt==2.1.0
+amqtt==0.12.2
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+streamlit==1.51.0
+pandas==2.2.3
