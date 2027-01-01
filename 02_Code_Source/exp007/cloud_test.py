@@ -1,4 +1,4 @@
-import json,subprocess,sys,time
+import json,subprocess,sys,time,os,hashlib
 from urllib.request import urlopen,Request
 from urllib.error import URLError
 from pathlib import Path
@@ -6,7 +6,11 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'jalon3'))
 from exp007_inference import predict_history
 import csv,gzip
 root=Path(__file__).resolve().parents[1]
-id=subprocess.check_output(['docker','run','-d','-p','127.0.0.1::8080','wattmind-exp007:verified'],text=True).strip()
+image=os.environ.get('WATTMIND_TEST_IMAGE','wattmind-exp007:verified')
+expected=hashlib.sha256((root/'jalon3/edge/exp007.bin').read_bytes()).hexdigest()
+actual=subprocess.check_output(['docker','run','--rm','--network','none','--entrypoint','python',image,'-c','import hashlib,pathlib; print(hashlib.sha256(pathlib.Path("edge/exp007.bin").read_bytes()).hexdigest())'],text=True).strip()
+assert actual==expected,(actual,expected)
+id=subprocess.check_output(['docker','run','-d','-p','127.0.0.1::8080',image],text=True).strip()
 try:
     port=subprocess.check_output(['docker','port',id,'8080/tcp'],text=True).strip().split(':')[-1]
     url='http://127.0.0.1:'+port

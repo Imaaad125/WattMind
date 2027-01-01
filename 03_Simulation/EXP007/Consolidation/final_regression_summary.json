@@ -36,9 +36,12 @@
     },
     {
       "test": "Docker isolated 200-window Cloud test",
-      "status": "BLOCKED",
-      "reason": "verified image unavailable or daemon stopped"
+      "status": "PASS",
+      "image": "wattmind-exp007-inference:latest",
+      "model_sha256": "b31b9277395ef8feca8d1d1e5716bd0b299a971b08842948b2d271f0c6e8749a",
+      "exit": 0
     }
   ],
-  "scope": "Windows Python and local replay; Docker image execution blocked; no fresh ESP32 build"
+  "scope": "Windows Python, local MQTT replay, installed Docker image isolated test (200/200). No fresh ESP32 or Docker image build.",
+  "status": "PASS scoped"
 }

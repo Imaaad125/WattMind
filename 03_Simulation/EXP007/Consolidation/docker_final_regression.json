@@ -1,0 +1,9 @@
+{
+  "test": "Docker isolated 200-window Cloud test",
+  "status": "PASS",
+  "image": "wattmind-exp007-inference:latest",
+  "model_sha256": "b31b9277395ef8feca8d1d1e5716bd0b299a971b08842948b2d271f0c6e8749a",
+  "exit": 0,
+  "stdout": "PASS 200/200 held-out windows, Cloud REST Docker/Python/expected [M]\n",
+  "stderr": ""
+}
