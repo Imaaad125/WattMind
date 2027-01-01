@@ -1,0 +1,43 @@
+{
+  "predictions_sha256": "89ecc61845d550aa718876c87d6108b3c2eafe7948289526c1ee8c6b648b5f0a",
+  "processed_sha256": "d5419b0314a4f76e6b28388ef4ad73e5a5a1285496bf3107ae305b5b123ed742",
+  "saved_hours": 32783,
+  "prediction_hours": 7058,
+  "official_tariff": "https://creg.gov.dz/wp-content/uploads/2021/11/Tarif-BT-BP-FR.pdf p.4, 54 M",
+  "unit": "sum of 60 valid one-minute mean kW readings * 1000/60 = Wh",
+  "classification": "[E]",
+  "august": {
+    "observed_days": 20,
+    "underpredicted_hours": 235,
+    "overpredicted_hours": 220
+  },
+  "raw_file_sha256": "9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff",
+  "max_saved_data_difference_Wh": 9.094947017729282e-13,
+  "max_archived_prediction_difference_Wh": 4.547473508864641e-13,
+  "raw_complete_hours_by_month": {
+    "2010-01": 688,
+    "2010-02": 670,
+    "2010-03": 709,
+    "2010-04": 719,
+    "2010-05": 743,
+    "2010-06": 718,
+    "2010-07": 743,
+    "2010-08": 623,
+    "2010-09": 631,
+    "2010-10": 743,
+    "2010-11": 621
+  },
+  "complete_truth_months": [],
+  "all reconstructible paired hours": {
+    "mean_error_pct": 5.681550232533757,
+    "max_error_pct": 11.64131253463784,
+    "within_10": 10,
+    "complete_months": 0
+  },
+  "archived paired hours": {
+    "mean_error_pct": 5.681550232533755,
+    "max_error_pct": 11.64131253463783,
+    "within_10": 10,
+    "complete_months": 0
+  }
+}

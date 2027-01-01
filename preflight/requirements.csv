@@ -1,7 +1,7 @@
 ID,Status,Scope,Evidence
 R1,PASS,EXP007 held-out simulated anomalies; F1 97.71% and recalls 99.32% overload / 97.23% spike,jalon3/experiments/EXP007/held_out.json
-R2,PARTIAL,"240 matched QEMU S1/S2/S3 acquisition-to-return trials per placement; over 2 s: S1=0, S2=0, S3=0; live distributed verification and broader critical-event coverage open",03_Simulation/EXP007/Placement_Comparison/summary.json and exp007/timed.json
+R2,PARTIAL,"[I] Controlled placement meets deadline; archived AI 522/529 within two windows, 6 missed, 1 late; fresh stable replay 768/768 within two windows. Physical onset timing open.",03_Simulation/EXP007/R2_Validation/README.md
 R3,PASS,Historical single-household chronological forecast; MAPE 36.5036% vs yesterday 68.9603%,jalon3/uci_metrics.csv
-R4,PARTIAL,Estimated charge error averages 5.68%; August 11.64%; incomplete coverage and exclusions,phase1/billing_coverage.csv
+R4,PARTIAL,"[E] Original UCI confirms no complete test months. Paired monthly energy charge: mean 5.68%, August 11.64%, 10/11 within target; no actual invoices.",03_Simulation/EXP007/R4_Validation/README.md
 R5,PASS,Simulated build and scoped working-memory criteria; frozen EXP007 export 14116 B,jalon3/experiments/EXP007/freeze.json and jalon3/experiments/EXP007/target.serial
 R6,PASS,Tested MQTT outage and overflow behavior only; overflow explicitly loses incoming records,preflight/live_evidence.md

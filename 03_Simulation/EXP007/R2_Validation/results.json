@@ -1,0 +1,88 @@
+{
+  "seed": 731902,
+  "fresh_windows": 46080,
+  "archive_windows": 43040,
+  "model_sha256": "b31b9277395ef8feca8d1d1e5716bd0b299a971b08842948b2d271f0c6e8749a",
+  "results": [
+    {
+      "cohort": "archive",
+      "event": "overload",
+      "path": "ai",
+      "episodes": 270,
+      "within_two": 267,
+      "missed": 2,
+      "late": 1,
+      "max_detected": 3
+    },
+    {
+      "cohort": "archive",
+      "event": "overload",
+      "path": "alarm",
+      "episodes": 270,
+      "within_two": 264,
+      "missed": 2,
+      "late": 4,
+      "max_detected": 7
+    },
+    {
+      "cohort": "archive",
+      "event": "spike",
+      "path": "ai",
+      "episodes": 259,
+      "within_two": 255,
+      "missed": 4,
+      "late": 0,
+      "max_detected": 2
+    },
+    {
+      "cohort": "archive",
+      "event": "spike",
+      "path": "alarm",
+      "episodes": 259,
+      "within_two": 238,
+      "missed": 21,
+      "late": 0,
+      "max_detected": 2
+    },
+    {
+      "cohort": "fresh",
+      "event": "overload",
+      "path": "ai",
+      "episodes": 384,
+      "within_two": 384,
+      "missed": 0,
+      "late": 0,
+      "max_detected": 1
+    },
+    {
+      "cohort": "fresh",
+      "event": "overload",
+      "path": "alarm",
+      "episodes": 384,
+      "within_two": 383,
+      "missed": 0,
+      "late": 1,
+      "max_detected": 3
+    },
+    {
+      "cohort": "fresh",
+      "event": "spike",
+      "path": "ai",
+      "episodes": 384,
+      "within_two": 384,
+      "missed": 0,
+      "late": 0,
+      "max_detected": 1
+    },
+    {
+      "cohort": "fresh",
+      "event": "spike",
+      "path": "alarm",
+      "episodes": 384,
+      "within_two": 352,
+      "missed": 32,
+      "late": 0,
+      "max_detected": 1
+    }
+  ]
+}
