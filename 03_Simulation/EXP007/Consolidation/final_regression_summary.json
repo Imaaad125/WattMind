@@ -1,0 +1,44 @@
+{
+  "tests": [
+    {
+      "test": "dependency pip check",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "test": "Fog storage regression",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "test": "Fog API and Streamlit regression",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "test": "Docker Compose syntax",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "test": "credential-free offline MQTT replay",
+      "status": "PASS",
+      "stored_records": 5
+    },
+    {
+      "test": "three frozen model copies",
+      "status": "PASS"
+    },
+    {
+      "test": "Python entry-point syntax",
+      "status": "PASS",
+      "files": 22
+    },
+    {
+      "test": "Docker isolated 200-window Cloud test",
+      "status": "BLOCKED",
+      "reason": "verified image unavailable or daemon stopped"
+    }
+  ],
+  "scope": "Windows Python and local replay; Docker image execution blocked; no fresh ESP32 build"
+}

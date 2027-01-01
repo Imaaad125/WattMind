@@ -1,0 +1,13 @@
+site,session,event,start_id,windows,first_detected_id,first_window_detection_ms
+S1,1,overload,37,58,37,960.081
+S1,1,spike,112,1,112,958.453
+S1,2,overload,162,23,162,960.014
+S1,2,spike,226,1,226,959.766
+S2,1,overload,37,58,37,959.317
+S2,1,spike,112,1,112,957.688
+S2,2,overload,162,23,162,959.161
+S2,2,spike,226,1,226,958.94
+S3,1,overload,37,58,37,907.118
+S3,1,spike,112,1,112,907.638
+S3,2,overload,162,23,162,906.759
+S3,2,spike,226,1,226,906.197

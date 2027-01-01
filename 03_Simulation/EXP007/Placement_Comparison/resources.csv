@@ -1,0 +1,15 @@
+metric,value,unit,class,scope,source
+EXP007 payload,14116,B,M,shared frozen model,jalon3/experiments/EXP007/freeze.json
+ESP32 Flash,954717,B,M,network-enabled integrated production build,jalon3/experiments/EXP007/full_build.log
+ESP32 static RAM,79496,B,M,network-enabled integrated production build,jalon3/experiments/EXP007/full_build.log
+ESP32 process stack high-water use,1876,B,I,earlier EXP007 integrated QEMU replay,jalon3/experiments/EXP007/target.serial
+ESP32 working storage upper budget,4616,B,E,full process stack reservation plus static history,exp007/README.md
+Cloud process RSS snapshot,52044,KiB,M,whole uvicorn process during controlled run,environment.txt
+Fog process memory,,B,,driver and two workers share a Python process; no isolated value,run.py
+Historical MQTT TLS traffic,65621,B/min,I,bidirectional frame bytes over active Wokwi capture; shared infrastructure,jalon3/evidence/historical_21dec/Wokwi_20261221_a6051e71/stats.json
+Historical TCP payload,41823,B/min,I,same historical capture; different protocol boundary,jalon3/evidence/historical_21dec/Wokwi_20261221_a6051e71/stats.json
+Historical EXP002 S1 HTTP body,107397,B,M,932 historical requests; not an EXP007 traffic result,jalon3/evidence/historical_21dec/S123_20261221_182524/summary.json
+ESP32 daily charge,2362.2,mAh/day,E,identical assumed radio duty cycle across placements; 10 ms TX + 990 ms RX per second,jalon3/evidence/historical_21dec/Energy_DA_20261221_183245/scenarios.csv
+ESP32 daily energy,7.79526,Wh/day,E,at 3.3 V; same placement assumption,jalon3/evidence/historical_21dec/Energy_DA_20261221_183245/scenarios.csv
+Estimated hardware,4150,DA,E,existing gateway/PC excluded,jalon3/evidence/historical_21dec/Energy_DA_20261221_183245/scenarios.csv
+Optional VPS,2900,DA/month,E,optional S1 rental; first year including hardware 38950 DA,jalon3/evidence/historical_21dec/Energy_DA_20261221_183245/scenarios.csv

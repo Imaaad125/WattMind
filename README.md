@@ -48,6 +48,6 @@ The local demo replays historical EXP002 input records, not physical sensors. Fo
 ## Results and limitations
 
 EXP007: 43,040 independent synthetic test windows; F1 97.71%, precision 97.62%, recall 97.80%, overload recall 99.32%, spike recall 97.23%. Model export: 14,116 bytes.
-The historical placement study is distinct from EXP007. End-to-end distributed EXP007 latency and complete monthly billing accuracy remain partial. MQTT recovery passed the tested access-denial and bounded-buffer trials; browser restart persistence failed. Simulation only.
+The historical placement study is distinct from EXP007. The controlled EXP007 placement comparison is complete: 240 matched windows, mean S1 960.17 ms, S2 959.13 ms and S3 906.92 ms [I], F1 99.40% per placement. See [placement evidence](03_Simulation/EXP007/Placement_Comparison/RESULTS.md). Unconditional R2 and complete monthly billing accuracy remain partial. MQTT recovery passed the tested access-denial and bounded-buffer trials; browser restart persistence failed. Simulation only.
 
 See [EXP007 reproduction](02_Code_Source/exp007/README.md) and [dataset attribution](04_Donnees/README.md). No new software license is asserted. AI assistance was used during development and documentation; the team retains responsibility for validation and interpretation.

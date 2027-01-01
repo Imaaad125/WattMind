@@ -1,0 +1,29 @@
+{
+  "source_commit": "a158b9b566c009ff111099b2ea35c849b40e4dce",
+  "files": {
+    "03_Simulation/EXP007/Placement_Comparison/README.md": "45fdb7e82abe5c01a134ae2418a4bf6d59f834de2d52e091b712c348c9db4b01",
+    "03_Simulation/EXP007/Placement_Comparison/RESULTS.md": "d8f3637a1701e74fb6ad1eedf2b0f4e5384085270f8d38feea6a81c05a9c6540",
+    "03_Simulation/EXP007/Placement_Comparison/analyze.py": "e8782986da24a04b3e600a17960abbd488f7c42b6423327246a7503562780a13",
+    "03_Simulation/EXP007/Placement_Comparison/build.log": "373b9d66824556532ee36aef303142ebd11198fc26574b00cf6e5d57314b4024",
+    "03_Simulation/EXP007/Placement_Comparison/decisions.png": "0a654cf598b3c298718c4dad4c1f7c7467e90456ce3d7940272b598e5faa6456",
+    "03_Simulation/EXP007/Placement_Comparison/environment.txt": "fe261625f1061b647c35541b189a17d04cd435cda90375bf704cd2c793256b4d",
+    "03_Simulation/EXP007/Placement_Comparison/events.csv": "8da2d329c1dcb1924af4e18d5c9786e73834a4a14b9d2112cf153e0ca9f469a0",
+    "03_Simulation/EXP007/Placement_Comparison/host_calls.csv": "93bcfd9b1bc8ad57ff317547354604038f4d74242258645324ce2f71f1a541b1",
+    "03_Simulation/EXP007/Placement_Comparison/inputs.csv": "704d9eacd5e146a25be694793a7e9b9cf592f99438005909ab117181746afd65",
+    "03_Simulation/EXP007/Placement_Comparison/matched.csv": "75941f15025c78892083b04e21d63310eb97ce418d70948ebee4bfde87d9bccd",
+    "03_Simulation/EXP007/Placement_Comparison/message_bytes.csv": "bf95a5901952cfd506db24bd2bbec1d6f9bcfef72ac1c3c96535bfa5578dfd8c",
+    "03_Simulation/EXP007/Placement_Comparison/message_bytes.json": "27864fec05de9e6955faea4146f7658d112ba3511f1de9f836d4c289fe919296",
+    "03_Simulation/EXP007/Placement_Comparison/placement.png": "d26747df8603a961d587bb219694f9b0d001de0f7306fadf75b8c93b3dc48f19",
+    "03_Simulation/EXP007/Placement_Comparison/prepare.py": "306caeece858dcba9e4a9fe970d61ba6d7b87b580880e9630a193aac89f08e79",
+    "03_Simulation/EXP007/Placement_Comparison/probe.template": "1b1d2de532d40609ae1aee4cda5d512bbc820706012a9e5b9d72e185bd1725da",
+    "03_Simulation/EXP007/Placement_Comparison/report.py": "d0018723993824bfc6c5c30d7d80b909d96ab2be5bb0336b765213f2bf3d888d",
+    "03_Simulation/EXP007/Placement_Comparison/resources.csv": "16d51abf4fa08a09c16ddbf3072b156755524189c218c2cda37b68ad4f17ed81",
+    "03_Simulation/EXP007/Placement_Comparison/run.log": "a6c969f889fff714fdf645087bef89a13bbaf60ed123f33a281b196541e4be4c",
+    "03_Simulation/EXP007/Placement_Comparison/run.py": "e2b3be3307dfb906c30face684fd38c1eb52404fe96accfadc3b2e309c894af4",
+    "03_Simulation/EXP007/Placement_Comparison/summary.csv": "a6d3abe9e5d394f7753154d60c34a2c0f531dac6770bc2d177bde2d9d1370b50",
+    "03_Simulation/EXP007/Placement_Comparison/summary.json": "03cde6a50df73dd273cd6a6756422cd6946851027324b5fa5fe168152ee5a53b",
+    "03_Simulation/EXP007/Placement_Comparison/uart.log": "edafb3ec5fd603376dc4547c962825a26f50864a694dd37ed809bb4afddaaf25",
+    "03_Simulation/EXP007/Placement_Comparison/verifications.txt": "9951fc7c35d8aa1b484650763b2ca62c05e884a263e36866c7b2c7dc2a6dc273",
+    "03_Simulation/EXP007/Placement_Comparison/volumes.py": "fa0c4492bb0df59f0e1541141d60262695ab16d685e48f09ad18bc1b07a8038e"
+  }
+}

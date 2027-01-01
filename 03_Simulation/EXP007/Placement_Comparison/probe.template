@@ -1,0 +1,37 @@
+struct BenchRow{int v,i;float t;bool reset;};
+static const BenchRow benchRows[]={INPUT_ROWS};
+static void recoveryTest(){
+  TaskHandle_t task;
+  if(xTaskCreate(processTask,"process",4096,nullptr,2,&task)!=pdPASS)abort();
+  unsigned seq=0;
+  for(int idx=-32; idx<int(sizeof(benchRows)/sizeof(benchRows[0]));++idx){
+    const auto &r=benchRows[idx<0?0:idx];
+    if(idx>=0 && r.reset)++seq;
+    float sv=0,si=0;
+    int64_t first=esp_timer_get_time();
+    for(int j=0;j<10;++j){
+      if(idx>=0)while(esp_timer_get_time()<first+100000LL*j)vTaskDelay(1);
+      sv+=r.v;si+=r.i;
+    }
+    unsigned long acq=esp_timer_get_time()-first;
+    auto now=nowMs();Temp t{r.t,now,true};xQueueOverwrite(qTemp,&t);
+    Window w{now,++seq,1000,sv/10*260.0f/4095.0f,si/10*20.0f/4095.0f,true};
+    Record out;
+    if(xQueueSend(qWindow,&w,1000)!=pdPASS || xQueueReceive(qRecord,&out,1000)!=pdPASS)abort();
+    unsigned long local=esp_timer_get_time()-first;
+    if(idx<0)continue;
+    // Nine significant digits round-trip binary32. No truth label enters transport.
+    Serial.printf("DATA,%d,%u,%.9g,%.9g,%.9g,%.9g,%d,%lu,%lu,%u\n",idx+1,out.historyUsed,out.v,out.i,out.p,out.t,out.temporal,local,acq,out.infer_us);
+    bool done[2]={false,false};
+    while(!done[0] || !done[1]){
+      if(!Serial.available()){delay(1);continue;}
+      char line[64];size_t n=Serial.readBytesUntil('\n',line,sizeof(line)-1);line[n]=0;
+      int id,site,p;
+      if(sscanf(line,"R,%d,%d,%d",&id,&site,&p)!=3 || id!=idx+1 || site<1 || site>2 || done[site-1])abort();
+      unsigned long elapsed=esp_timer_get_time()-first;
+      done[site-1]=true;
+      Serial.printf("RETURN,%d,%d,%d,%lu\n",id,site,p,elapsed);
+    }
+  }
+  Serial.println("PLACEMENT_DONE");Serial.flush();
+}

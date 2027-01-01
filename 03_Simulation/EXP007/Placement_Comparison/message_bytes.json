@@ -1,0 +1,6 @@
+{
+  "shared_mqtt_telemetry": 88289,
+  "s1_http_request": 589899,
+  "s2_mqtt_reply": 2532,
+  "s1_mqtt_reply": 2532
+}
